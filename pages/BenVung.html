@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Phát triển bền vững</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="benvung" lang="vi" self="BenVung" hint-size="100%,124px"></dc-import>
+
+<section style="position: relative; overflow: hidden; background: #0A3D2A;">
+<img src="img/rung.jpg" alt="Rừng nhiệt đới nhìn từ trên cao" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,36,23,0.88) 0%, rgba(5,36,23,0.6) 55%, rgba(5,36,23,0.2) 100%);"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 32px 260px;">
+<nav aria-label="Đường dẫn" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChu.dc.html" style="color: #B9C7BC; text-decoration: none;">Trang chủ</a> / Phát triển bền vững</nav>
+<h1 style="margin: 20px 0 0; font-family: 'Noto Serif', serif; font-size: 60px; line-height: 1.08; font-weight: 800; max-width: 760px; color: #FFFFFF;">Trồng cao su, giữ rừng, minh bạch từng lô vườn</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 620px;">Chính sách, bản đồ, chứng nhận và báo cáo giám sát của Dakruco được công khai đầy đủ để khách hàng, đối tác kiểm tra.</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: -120px auto 0; padding: 0 32px; position: relative;">
+<div style="display: flex; flex-wrap: wrap; gap: 18px;">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="4">
+<div style="flex: 1 1 260px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 16px 40px rgba(5,36,23,0.1); display: flex; flex-direction: column; gap: 10px;">
+<div style="font-family: 'Noto Serif', serif; font-size: 30px; font-weight: 800; color: #0B6B43;">{{p.big}}</div>
+<div style="font-size: 18px; font-weight: 700;">{{p.title}}</div>
+<div style="font-size: 15px; line-height: 1.6; color: #4A5A50;">{{p.desc}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px;">
+<div style="flex: 1 1 520px; background: #0A3D2A; color: #F7FAF8; border-radius: 24px; padding: 44px; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C3E27D;">Quy định chống phá rừng của EU</p>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 38px; line-height: 1.15;">Sẵn sàng cho EUDR</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #DCE4DD;">Dakruco công bố tuyên bố thẩm định EUDR bằng tiếng Việt và tiếng Anh, kèm bản đồ ranh giới vùng trồng dạng GeoJSON để nhà nhập khẩu tích hợp vào hệ thống kiểm tra của mình.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+<a href="#" style="background: #C3E27D; color: #13201A; padding: 13px 20px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Tuyên bố EUDR (VN)</a>
+<a href="#" style="border: 1.5px solid #F7FAF8; color: #F7FAF8; padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none;">EUDR statement (EN)</a>
+<a href="#" style="border: 1.5px solid #F7FAF8; color: #F7FAF8; padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none;">Bản đồ GeoJSON</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 24px; padding: 44px; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Quản lý rừng</p>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px; line-height: 1.15;">FSC &amp; phương án 2025–2030</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Phương án quản lý rừng cao su bền vững giai đoạn 2025–2030 cùng bản đồ FSC 2025 cho bốn nông trường: 19/8, Phú Xuân, Cư M’gar, Cư Kpô.</p>
+<a href="#" style="font-weight: 700; font-size: 16px; text-decoration: none; margin-top: 4px;">Tải tóm tắt phương án →</a>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-wrap: wrap; gap: 24px;">
+<div style="flex: 1 1 360px; background: #EEF4F0; border-radius: 22px; padding: 36px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">Rừng giá trị bảo tồn cao</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Tổ chức PanNature đánh giá khu rừng có giá trị bảo tồn cao (HCVF) của Dakruco; báo cáo HCVF được cập nhật hằng năm.</p>
+</div>
+<div style="flex: 1 1 360px; background: #EEF4F0; border-radius: 22px; padding: 36px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">Đa dạng sinh học</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Danh lục động thực vật và bản đồ theo dõi chim di cư tại nông trường 19/8 và Phú Xuân.</p>
+</div>
+<div style="flex: 1 1 360px; background: #EEF4F0; border-radius: 22px; padding: 36px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">Phục hồi hệ sinh thái</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Trồng cây lâm nghiệp phục hồi rừng tại Phú Xuân và kế hoạch phục hồi hệ sinh thái giai đoạn 2025–2030.</p>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #DCE7E0;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+<div>
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Thư viện tài liệu</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 42px; line-height: 1.15;">Công bố thông tin cao su bền vững</h2>
+<p style="margin: 10px 0 0; font-size: 15px; color: #4A5A50;">54 tài liệu: chính sách, phương án, bản đồ và báo cáo giám sát.</p>
+</div>
+<div role="tablist" aria-label="Nhóm tài liệu" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 40px;">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="10">
+<a href="#" style="flex: 1 1 520px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<span style="font-size: 16px; line-height: 1.5;">{{d}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #0B6B43; white-space: nowrap;">PDF ↓</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" lang="vi" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+const groups = [
+{ label: 'Chính sách (20)', docs: ['Chính sách trách nhiệm xã hội', 'Chính sách lao động trẻ em', 'Chính sách chống lao động cưỡng bức', 'Chính sách không phân biệt đối xử', 'Chính sách tự do hội đoàn và quyền thương lượng tập thể', 'Chính sách chống quấy rối và lạm dụng', 'Chính sách lao động nữ', 'Chính sách thời gian làm việc và nghỉ phép năm', 'Chính sách an toàn và sức khỏe nghề nghiệp', 'Chính sách tuyển dụng', 'Chính sách sử dụng đất', 'Chính sách sử dụng hóa chất', 'Chính sách đa dạng sinh học', 'Cam kết FSC-POL-01-004', 'Cam kết về quản lý rừng bền vững FSC', 'Cam kết về chuỗi giá trị FSC', 'Cam kết về môi trường rừng', 'Cam kết về an toàn sức khỏe', 'Chính sách an toàn thực phẩm', 'Chính sách phòng, chống tham nhũng'] },
+{ label: 'Phương án & bản đồ (10)', docs: ['Phương án quản lý rừng cao su bền vững 2025–2030', 'Tóm tắt phương án quản lý rừng cao su bền vững 2025–2030', 'Kế hoạch phục hồi hệ sinh thái 2025–2030', 'Bản đồ hiện trạng rừng trồng cao su Dakruco', 'Bản đồ FSC 2025 – Nông trường 19/8', 'Bản đồ FSC 2025 – Nông trường Phú Xuân', 'Bản đồ FSC 2025 – Nông trường Cư M’gar', 'Bản đồ FSC 2025 – Nông trường Cư Kpô', 'Danh lục động thực vật tại Nông trường 19/8', 'Danh lục động thực vật tại Nông trường Phú Xuân'] },
+{ label: 'Báo cáo & đánh giá (10)', docs: ['Báo cáo đánh giá HCVF của PanNature', 'Báo cáo rừng có giá trị bảo tồn cao HCVF năm 2024', 'Báo cáo đánh giá tác động xã hội', 'Báo cáo phân tích chỉ số EPI', 'Báo cáo tham vấn các bên liên quan về nguồn gốc nguyên liệu', 'Báo cáo kết quả giám sát môi trường', 'Báo cáo kết quả giám sát vận chuyển', 'Báo cáo giám sát công tác PCCC', 'Đánh giá rủi ro môi trường và xã hội (Hexaconazole)', 'Kế hoạch hoạt động quản lý rừng bền vững'] },
+{ label: 'Lưu trữ 2023–2024 (14)', docs: ['Báo cáo kết quả giám sát quý III/2023', 'Báo cáo kết quả giám sát quý IV/2023', 'Báo cáo giám sát công tác PCCC quý IV/2023', 'Báo cáo rừng có giá trị bảo tồn cao HCVF năm 2023', 'Báo cáo HCVF năm 2024', 'Báo cáo phân tích chỉ số EPI năm 2023', 'Báo cáo đánh giá tác động xã hội năm 2023', 'Báo cáo tham vấn các bên liên quan năm 2023', 'Đánh giá rủi ro sử dụng Hexaconazole', 'Bản đồ phân bố chim di cư – Nông trường 19/8 (2023)', 'Bản đồ phân bố chim di cư – Nông trường Phú Xuân (2023)', 'Mô hình trồng rừng năm 2023', 'Kế hoạch phục hồi hệ sinh thái 2023–2027', 'Phương án quản lý rừng bền vững 2023–2027'] }
+];
+const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
+const base = 'padding: 10px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
+return {
+pillars: [
+{ big: 'EUDR', title: 'Truy xuất đến lô vườn', desc: 'Tuyên bố thẩm định và bản đồ vùng trồng công khai.' },
+{ big: 'FSC', title: 'Chứng nhận chuỗi hành trình', desc: 'Bản đồ FSC 2025 cho bốn nông trường.' },
+{ big: 'HCVF', title: 'Rừng giá trị bảo tồn cao', desc: 'Đánh giá độc lập bởi PanNature.' },
+{ big: '20', title: 'Chính sách công khai', desc: 'Lao động, môi trường, đất đai, chống tham nhũng.' }
+],
+tabs: groups.map((g, i) => ({ label: g.label, pick: () => this.setState({ tab: i }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') })),
+docs: groups[sel].docs
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Thanh điều hướng</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</helmet>
+<header style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; width: 100%; background: #FFFFFF; border-bottom: 1px solid #DCE7E0;">
+<div style="background: #0A3D2A; color: #D7EADF; font-size: 13px;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;">
+<span>{{t.company}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;">
+<a href="{{searchHref}}" aria-label="{{t.searchAria}}" style="display: inline-flex; align-items: center; gap: 8px; min-width: 200px; background: rgba(247,250,248,0.1); border: 1px solid rgba(247,250,248,0.25); border-radius: 6px; padding: 4px 12px; color: #B9C7BC; text-decoration: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>{{t.search}}</a>
+<span>0262 3865 015</span><span>caosu@dakruco.com</span>
+<span role="group" aria-label="{{t.langAria}}" style="display: inline-flex; border: 1px solid rgba(195,226,125,0.5); border-radius: 6px; overflow: hidden; font-weight: 700;">
+<a href="{{viHref}}" lang="vi" style="{{viStyle}}">VI</a><a href="{{enHref}}" lang="en" style="{{enStyle}}">EN</a>
+</span>
+</span>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
+<a href="{{homeHref}}" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+<img src="img/logo.png" alt="{{t.logoAlt}}" style="width: 56px; height: 56px; border-radius: 50%;">
+<span style="font-family: 'Noto Serif', serif; font-weight: 800; font-size: 28px; letter-spacing: 0.02em; color: #2B3990;">DAKRUCO</span>
+</a>
+<nav aria-label="{{t.navAria}}" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; font-weight: 600;">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+<a href="{{l.href}}" style="{{l.style}}">{{l.label}}</a>
+</sc-for>
+</nav>
+<a href="{{contactHref}}" style="background: #0B6B43; color: #FFFFFF; padding: 13px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;">{{t.cta}}</a>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["none","home","gioithieu","sanpham","benvung","codong","tintuc","lienhe"],"default":"home"},"lang":{"editor":"enum","options":["vi","en"],"default":"vi"},"self":{"editor":"text","default":"TrangChu"},"$preview":{"width":1440,"height":120}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'home';
+const en = (this.props.lang ?? 'vi') === 'en';
+const self = this.props.self || 'TrangChu';
+const f = name => name + (en ? 'EN' : '') + '.dc.html';
+const T = en ? {
+company: 'Dak Lak Rubber Joint Stock Company · Ticker DRG (UPCoM)', search: 'Search products, documents…', searchAria: 'Search the website',
+langAria: 'Language', logoAlt: 'Dak Lak Rubber Joint Stock Company logo', navAria: 'Main navigation', cta: 'Partner with us',
+nav: ['Home', 'About', 'Business', 'Sustainability', 'Investors', 'News']
+} : {
+company: 'Công ty Cổ phần Cao su Đắk Lắk · Mã chứng khoán DRG (UPCoM)', search: 'Tìm sản phẩm, tài liệu…', searchAria: 'Tìm kiếm trên website',
+langAria: 'Ngôn ngữ', logoAlt: 'Logo Công ty Cổ phần Cao su Đắk Lắk', navAria: 'Điều hướng chính', cta: 'Liên hệ hợp tác',
+nav: ['Trang chủ', 'Giới thiệu', 'Lĩnh vực', 'Bền vững', 'Cổ đông', 'Tin tức']
+};
+const items = [['home', 'TrangChu'], ['gioithieu', 'GioiThieu'], ['sanpham', 'SanPham'], ['benvung', 'BenVung'], ['codong', 'CoDong'], ['tintuc', 'TinTuc']];
+const base = 'padding: 10px 14px; white-space: nowrap; text-decoration: none; border-bottom: 3px solid ';
+const pill = on => 'display: inline-block; padding: 3px 10px; text-decoration: none; ' + (on ? 'background: #C3E27D; color: #0A3D2A;' : 'color: #C3E27D;');
+return {
+t: T,
+links: items.map(([id, file], i) => ({ href: f(file), label: T.nav[i], style: base + (id === a ? '#0B6B43; color: #0B6B43;' : 'transparent; color: #24342C;') })),
+homeHref: f('TrangChu'), contactHref: f('LienHe'), searchHref: f('TimKiem'),
+viHref: self + '.dc.html', enHref: self + 'EN.dc.html',
+viStyle: pill(!en), enStyle: pill(en)
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Search</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}input:focus{outline:3px solid #C3E27D;outline-offset:2px}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="none" lang="en" self="TimKiem" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 960px; margin: 0 auto; padding: 56px 32px 52px;">
+<h1 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 46px; font-weight: 800;">Search the Dakruco website</h1>
+<label for="q" style="display: block; margin-top: 22px; font-size: 15px; color: #DCE4DD;">Enter a product, unit, document or news topic</label>
+<input id="q" type="search" value="{{q}}" onInput="{{setQ}}" placeholder="e.g. SVR 3L, FSC, financial statements, Cu Bao" autocomplete="off" style="margin-top: 10px; width: 100%; min-height: 60px; border: none; border-radius: 8px; padding: 0 22px; font-family: inherit; font-size: 19px; color: #13201A; background: #FFFFFF;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center;">
+<span style="font-size: 14px; color: #B9C7BC;">Try:</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" style="background: rgba(247,250,248,0.1); color: #F7FAF8; border: 1px solid rgba(247,250,248,0.3); border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 36px;">{{c.label}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 960px; margin: 0 auto; padding: 36px 32px 96px; min-height: 520px;">
+<p style="margin: 0; font-size: 15px; color: #4A5A50;">{{summary}}</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column; border-top: 1px solid #DCE7E0;">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="6">
+<a href="{{r.href}}" style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<span style="flex: 0 0 140px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0B6B43;">{{r.type}}</span>
+<span style="flex: 1 1 520px;"><span style="display: block; font-size: 18px; font-weight: 700;">{{r.title}}</span><span style="display: block; font-size: 15px; color: #4A5A50; margin-top: 4px; line-height: 1.55;">{{r.sub}}</span></span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; background: #EEF4F0; border-radius: 16px; padding: 24px;"><div style="font-weight: 700; font-size: 17px;">No matching results</div><div style="font-size: 15px; color: #4A5A50; margin-top: 6px;">Try a shorter keyword, or <a href="LienHeEN.dc.html">send us a question</a>.</div></div>
+</sc-if>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const idx = [
+['Page', 'About Dakruco', 'History, vision, mission, certifications', 'GioiThieuEN.dc.html'],
+['Page', 'Member units', '16 companies, branches and plantations', 'ThanhVienEN.dc.html'],
+['Page', 'Business & products', 'Rubber, thread, timber, produce, hotels, investment', 'SanPhamEN.dc.html'],
+['Page', 'Rubber specifications', 'SVR and latex standards, packing, storage', 'ChiTietSanPhamEN.dc.html'],
+['Page', 'Sustainability', 'FSC, EUDR, policies, monitoring reports', 'BenVungEN.dc.html'],
+['Page', 'Investor relations', 'Disclosures, DRG on UPCoM, 2018–2019 archive', 'CoDongEN.dc.html'],
+['Page', 'News', 'Events, tenders, market, party & unions, video', 'TinTucEN.dc.html'],
+['Page', 'Contact', 'Address, phone, quotation request form', 'LienHeEN.dc.html'],
+['Product', 'SVR 3L', 'Light-coloured block rubber, dirt ≤ 0.03%', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR L', 'Very light colour, dirt ≤ 0.02%', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR 5', 'Dirt ≤ 0.05%, PRI ≥ 60', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR CV60', 'Mooney viscosity 60 ± 5', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR CV50', 'Mooney viscosity 50 ± 5', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR 10', 'Tyres, dirt ≤ 0.08%', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR 10CV', 'Tyres, Mooney 60 (+7/−5)', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'SVR 20', 'Tyres, dirt ≤ 0.16%', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'Latex HA', 'High-ammonia centrifuged latex, DRC ≥ 60%', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'Latex LA', 'Low-ammonia centrifuged latex, NH₃ ≤ 0.29%', 'ChiTietSanPhamEN.dc.html'],
+['Product', 'Rubber thread', 'White and black thread – Dakruthread', 'SanPhamEN.dc.html'],
+['Product', 'Cavendish bananas, passion fruit', 'Highland Produce, VietGAP, GlobalGAP', 'SanPhamEN.dc.html'],
+['Unit', 'Dakrutech', 'Technical advice, quality testing, input supply', 'ThanhVienEN.dc.html'],
+['Unit', 'Dakrufund', 'Dak Lak Rubber People’s Credit Fund', 'ThanhVienEN.dc.html'],
+['Unit', 'Dakruwood', 'Rubberwood processing', 'ThanhVienEN.dc.html'],
+['Unit', 'Daknoruco', 'Daknoruco Rubber JSC', 'ThanhVienEN.dc.html'],
+['Unit', 'Dakmoruco', 'Mondulkiri, Cambodia', 'ThanhVienEN.dc.html'],
+['Unit', 'Dak Lao Ruco', 'Champasak, Laos', 'ThanhVienEN.dc.html'],
+['Unit', 'Dakruco Hotels', 'Hotel in Buon Ma Thuot', 'ThanhVienEN.dc.html'],
+['Unit', 'Cu Bao Plantation', 'High-tech agriculture, Buon Ho', 'ThanhVienEN.dc.html'],
+['Unit', '19/8, Cu Kpo, Cu M’gar, Cuor Dang, Phu Xuan plantations', 'Rubber plantations', 'ThanhVienEN.dc.html'],
+['Document', 'Financial statements Q3/2026', 'Consolidated and separate', 'CoDongEN.dc.html'],
+['Document', 'Board resolutions 2026', '25th and 26th – term II', 'CoDongEN.dc.html'],
+['Document', '2019 AGM resolution', 'Investor relations archive 2018–2019', 'CoDongEN.dc.html'],
+['Document', 'FSC monitoring reports', 'HCVF, EPI, social, ecosystem restoration', 'BenVungEN.dc.html'],
+['Document', 'FSC maps 2025', '19/8, Phu Xuan, Cu M’gar, Cu Kpo plantations', 'BenVungEN.dc.html'],
+['Document', 'Highland Produce brochure', 'Cavendish bananas (PDF)', 'SanPhamEN.dc.html'],
+['Document', 'Business registration, signage & logo', 'Legal and identity information', 'GioiThieuEN.dc.html'],
+['News', 'Dakmoruco: 20 years in Mondulkiri', 'Events · 04/12/2026', 'TinTucEN.dc.html'],
+['News', 'RFQ: plantation maintenance supplies 2027', 'Tenders · 12/2026', 'TinTucEN.dc.html'],
+['News', 'Briefing on Regulation 144 and Directive 35', 'Party & unions', 'TinTucEN.dc.html'],
+['News', 'General Meeting of Shareholders of Dak Lak Rubber JSC', 'Video · 21/06/2023', 'TinTucEN.dc.html']
+].map(([type, title, sub, href]) => ({ type, title, sub, href }));
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[’']/g, '');
+const q = (this.state && this.state.q) || '';
+const words = fold(q).split(/\s+/).filter(Boolean);
+const hits = words.length ? idx.filter(r => { const t = fold(r.type + ' ' + r.title + ' ' + r.sub); return words.every(w => t.indexOf(w) >= 0); }) : idx.slice(0, 8);
+const set = v => () => this.setState({ q: v });
+return {
+q,
+setQ: e => this.setState({ q: (e && e.target) ? e.target.value : String(e || '') }),
+chips: ['SVR 3L', 'FSC', 'Financial statements', 'Cu Bao', 'Video'].map(label => ({ label, pick: set(label) })),
+results: hits,
+empty: words.length > 0 && hits.length === 0,
+summary: words.length ? (hits.length + ' results for “' + q + '”') : 'Popular searches'
+};
+}
+}
+</script>
+</body>
+</html>

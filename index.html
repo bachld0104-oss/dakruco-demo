@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakruco – website demo</title>
+<meta name="claude:search" content="Bản demo đề xuất website mới cho một công ty cao su Tây Nguyên, song ngữ Việt – Anh. Người xem bấm menu để đi qua trang chủ, giới thiệu, sản phẩm và thông số kỹ thuật, phát triển bền vững, quan hệ cổ đông, tin tức, đơn vị thành viên, tìm kiếm và liên hệ. Giao diện xanh lá đậm, ảnh vườn cây, chữ có chân cho tiêu đề.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/logo.png">
+<style>
+/* VOICE: the company's own redesigned site, shown as a demo
+   IDEA: a faithful runtime for the approved canvas pages
+   PICTURE: the pages themselves; COLOUR and TYPE come from them
+   LAYOUT: thin demo strip, page, toast */
+:root{color-scheme:light}
+html,body{margin:0;background:#F7FAF8}
+#demo{font:600 13px/1.4 'Be Vietnam Pro',system-ui,sans-serif;background:#C3E27D;color:#0A3D2A;text-align:center;padding:7px 16px}
+#demo a{color:#0A3D2A}
+#app{min-height:80vh}
+#loading{font:16px system-ui,sans-serif;color:#4A5A50;padding:80px 24px;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#0A3D2A;color:#F7FAF8;font:600 15px/1.4 'Be Vietnam Pro',system-ui,sans-serif;padding:12px 20px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center;z-index:10}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:700px){
+#app section,#app header>div>div,#app header>div,#app footer>div{padding-left:16px!important;padding-right:16px!important}
+#app div,#app article,#app aside,#app form,#app label{min-width:0}
+#app input,#app select,#app textarea{max-width:100%}
+#app h1{font-size:clamp(32px,9vw,56px)!important;line-height:1.12!important}
+#app h2{font-size:clamp(26px,7vw,42px)!important}
+#app [style*="padding: 40px"],#app [style*="padding: 44px 48px"]{padding:24px 18px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demo" role="note"></div>
+<div id="app"><div id="loading">Đang tải…</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const PAGES = ['TrangChu','GioiThieu','SanPham','BenVung','CoDong','TinTuc','LienHe','ChiTietSanPham','ThanhVien','TimKiem'];
+const ALL = new Set(PAGES.concat(PAGES.map(p => p + 'EN')));
+const app = document.getElementById('app');
+const demo = document.getElementById('demo');
+const toastEl = document.getElementById('toast');
+const cache = {};
+const headSeen = new Set();
+let current = null, currentName = '', toastTimer = 0, renderQueued = false;
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); queueRender(); }
+}
+window.DCLogic = DCLogic;
+
+function parse(src) {
+  const body = (src.match(/<x-dc>([\s\S]*)<\/x-dc>/) || [, ''])[1];
+  const helmet = (body.match(/<helmet>([\s\S]*?)<\/helmet>/) || [, ''])[1];
+  let tpl = body.replace(/<helmet>[\s\S]*?<\/helmet>/, '');
+  // sc-for / sc-if become <template> so they survive inside tables
+  tpl = tpl.replace(/<sc-for\b/g, '<template data-sc="for"').replace(/<\/sc-for>/g, '</template>')
+           .replace(/<sc-if\b/g, '<template data-sc="if"').replace(/<\/sc-if>/g, '</template>');
+  const sm = src.match(/<script type="text\/x-dc"[^>]*data-props='([^']*)'[^>]*>([\s\S]*?)<\/script>/);
+  let defaults = {};
+  if (sm) { try { const d = JSON.parse(sm[1]); for (const k in d) if (k[0] !== '$' && 'default' in d[k]) defaults[k] = d[k].default; } catch (e) {} }
+  let Cls = DCLogic;
+  if (sm) Cls = new Function('DCLogic', sm[2] + '\n;return Component;')(DCLogic);
+  const title = (src.match(/<title>([^<]*)<\/title>/) || [, 'Dakruco'])[1];
+  const lang = (src.match(/<html lang="(\w+)"/) || [, 'vi'])[1];
+  const t = document.createElement('template'); t.innerHTML = tpl;
+  return { tpl: t, helmet, defaults, Cls, title, lang };
+}
+async function load(name) {
+  if (!cache[name]) cache[name] = fetch('pages/' + name + '.html').then(r => { if (!r.ok) throw new Error(name); return r.text(); }).then(parse);
+  return cache[name];
+}
+function addHead(html) {
+  const t = document.createElement('template'); t.innerHTML = html;
+  for (const n of [...t.content.children]) { const k = n.outerHTML; if (!headSeen.has(k)) { headSeen.add(k); document.head.appendChild(n); } }
+}
+
+const fnCache = new Map();
+function evalIn(expr, scope) {
+  let f = fnCache.get(expr);
+  if (!f) { f = new Function('s', 'with(s){return (' + expr + ')}'); fnCache.set(expr, f); }
+  try { return f(scope); } catch (e) { return undefined; }
+}
+const HOLE = /\{\{([\s\S]+?)\}\}/g;
+const ONLY = /^\s*\{\{([\s\S]+?)\}\}\s*$/;
+function fill(str, scope) { return str.replace(HOLE, (_, e) => { const v = evalIn(e, scope); return v == null ? '' : String(v); }); }
+
+function renderNodes(parent, nodes, scope, comps) {
+  for (const n of nodes) {
+    if (n.nodeType === 3) { parent.appendChild(document.createTextNode(n.data.indexOf('{{') < 0 ? n.data : fill(n.data, scope))); continue; }
+    if (n.nodeType !== 1) continue;
+    const tag = n.tagName;
+    if (tag === 'TEMPLATE' && n.dataset.sc === 'for') {
+      const list = evalIn((n.getAttribute('list') || '').replace(/^\{\{|\}\}$/g, ''), scope) || [];
+      const as = n.getAttribute('as') || 'item';
+      list.forEach((item, i) => renderNodes(parent, n.content.childNodes, Object.assign(Object.create(scope), { [as]: item, index: i }), comps));
+      continue;
+    }
+    if (tag === 'TEMPLATE' && n.dataset.sc === 'if') {
+      if (evalIn((n.getAttribute('value') || '').replace(/^\{\{|\}\}$/g, ''), scope)) renderNodes(parent, n.content.childNodes, scope, comps);
+      continue;
+    }
+    if (tag === 'DC-IMPORT') {
+      const holder = document.createElement('div');
+      const props = {};
+      for (const a of n.attributes) if (a.name !== 'name' && !a.name.startsWith('hint-')) props[a.name] = a.value.indexOf('{{') < 0 ? a.value : fill(a.value, scope);
+      comps.push({ holder, name: n.getAttribute('name'), props });
+      parent.appendChild(holder);
+      continue;
+    }
+    const out = n.namespaceURI === 'http://www.w3.org/1999/xhtml' ? document.createElement(n.localName) : document.createElementNS(n.namespaceURI, n.localName);
+    for (const a of n.attributes) {
+      if (a.name.startsWith('hint-')) continue;
+      const m = a.value.match(ONLY);
+      if (m && /^on[a-z]/i.test(a.name)) {
+        const fn = evalIn(m[1], scope);
+        if (typeof fn === 'function') out.addEventListener(a.name.slice(2).toLowerCase(), fn);
+        continue;
+      }
+      const v = a.value.indexOf('{{') < 0 ? a.value : fill(a.value, scope);
+      if (a.name === 'value' && (tag === 'INPUT' || tag === 'TEXTAREA')) { out.setAttribute('value', v); out.value = v; continue; }
+      out.setAttribute(a.name, v);
+    }
+    renderNodes(out, (tag === 'TEMPLATE' ? n.content : n).childNodes, scope, comps);
+    parent.appendChild(out);
+  }
+}
+
+const instances = {};
+async function renderComp(key, name, props, into) {
+  const def = await load(name);
+  addHead(def.helmet);
+  const full = Object.assign({}, def.defaults, props);
+  let inst = instances[key];
+  if (!inst || inst.Cls !== def.Cls) { inst = { Cls: def.Cls, obj: new def.Cls(full) }; instances[key] = inst; }
+  inst.obj.props = full;
+  let vals = {};
+  try { vals = inst.obj.renderVals ? inst.obj.renderVals() || {} : {}; } catch (e) { console.error(name, e); }
+  const scope = Object.assign(Object.create(null), full, vals);
+  const comps = [];
+  const frag = document.createDocumentFragment();
+  renderNodes(frag, def.tpl.content.childNodes, scope, comps);
+  await Promise.all(comps.map((c, i) => renderComp(key + '/' + c.name + i, c.name, c.props, c.holder)));
+  into.replaceChildren(frag);
+  return def;
+}
+
+async function render() {
+  renderQueued = false;
+  const a = document.activeElement, id = a && a.id, sel = a && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null;
+  const box = document.createElement('div');
+  const def = await renderComp(currentName, currentName, {}, box);
+  app.replaceChildren(...box.childNodes);
+  document.title = def.title;
+  document.documentElement.lang = def.lang;
+  const en = def.lang === 'en';
+  demo.textContent = en ? 'Demo of the proposed new Dakruco website – not the official site. Some links and forms are placeholders.' : 'Bản demo đề xuất website mới của Dakruco – không phải website chính thức. Một số liên kết và form chỉ để minh họa.';
+  if (id) { const b = document.getElementById(id); if (b) { b.focus(); if (sel && 'setSelectionRange' in b) try { b.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+}
+function queueRender() { if (!renderQueued) { renderQueued = true; requestAnimationFrame(render); } }
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let [page, ...rest] = h.split('-');
+  if (!ALL.has(page)) page = 'TrangChu';
+  const anchor = rest.join('-');
+  const changed = page !== currentName;
+  currentName = page;
+  if (changed) for (const k in instances) delete instances[k];
+  render().then(() => {
+    if (anchor) { const t = document.getElementById(anchor); if (t) { t.scrollIntoView(); return; } }
+    if (changed) window.scrollTo(0, 0);
+  }).catch(e => { app.innerHTML = ''; const p = document.createElement('p'); p.id = 'loading'; p.textContent = 'Không tải được trang. Vui lòng tải lại.'; app.appendChild(p); console.error(e); });
+}
+
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2600);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  const href = a.getAttribute('href') || '';
+  const m = href.match(/^([A-Za-z]+)\.dc\.html(?:#([\w-]+))?$/);
+  if (m) { e.preventDefault(); const target = m[1] + (m[2] ? '-' + m[2] : ''); if (location.hash.slice(1) === target) route(); else location.hash = target; return; }
+  if (href === '#' || href === '') {
+    e.preventDefault();
+    toast(document.documentElement.lang === 'en' ? 'This link will work on the official website.' : 'Liên kết này sẽ hoạt động ở website chính thức.');
+    return;
+  }
+  if (href[0] === '#') { e.preventDefault(); const t = document.getElementById(href.slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+document.addEventListener('submit', e => e.preventDefault());
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Sustainability</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="benvung" lang="en" self="BenVung" hint-size="100%,124px"></dc-import>
+
+<section style="position: relative; overflow: hidden; background: #0A3D2A;">
+<img src="img/rung.jpg" alt="Aerial view of tropical forest" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,36,23,0.88) 0%, rgba(5,36,23,0.6) 55%, rgba(5,36,23,0.2) 100%);"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 32px 260px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChuEN.dc.html" style="color: #B9C7BC; text-decoration: none;">Home</a> / Sustainability</nav>
+<h1 style="margin: 20px 0 0; font-family: 'Noto Serif', serif; font-size: 60px; line-height: 1.08; font-weight: 800; max-width: 760px; color: #FFFFFF;">Growing rubber, protecting forest, transparent to every plot</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 620px;">Dakruco’s policies, maps, certificates and monitoring reports are fully public for customers and partners to verify.</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: -120px auto 0; padding: 0 32px; position: relative;">
+<div style="display: flex; flex-wrap: wrap; gap: 18px;">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="4">
+<div style="flex: 1 1 260px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 16px 40px rgba(5,36,23,0.1); display: flex; flex-direction: column; gap: 10px;">
+<div style="font-family: 'Noto Serif', serif; font-size: 30px; font-weight: 800; color: #0B6B43;">{{p.big}}</div>
+<div style="font-size: 18px; font-weight: 700;">{{p.title}}</div>
+<div style="font-size: 15px; line-height: 1.6; color: #4A5A50;">{{p.desc}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px;">
+<div style="flex: 1 1 520px; background: #0A3D2A; color: #F7FAF8; border-radius: 24px; padding: 44px; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C3E27D;">EU Deforestation Regulation</p>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 38px; line-height: 1.15;">Ready for EUDR</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #DCE4DD;">Dakruco publishes its EUDR due diligence statement in Vietnamese and English, with plantation boundary maps in GeoJSON that importers can load into their own verification systems.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+<a href="#" style="background: #C3E27D; color: #13201A; padding: 13px 20px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">EUDR statement (VN)</a>
+<a href="#" style="border: 1.5px solid #F7FAF8; color: #F7FAF8; padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none;">EUDR statement (EN)</a>
+<a href="#" style="border: 1.5px solid #F7FAF8; color: #F7FAF8; padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none;">GeoJSON maps</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 24px; padding: 44px; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Forest management</p>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px; line-height: 1.15;">FSC &amp; 2025–2030 plan</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">The 2025–2030 sustainable rubber forest management plan, with 2025 FSC maps for four plantations: 19/8, Phu Xuan, Cu M’gar and Cu Kpo.</p>
+<a href="#" style="font-weight: 700; font-size: 16px; text-decoration: none; margin-top: 4px;">Download plan summary →</a>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-wrap: wrap; gap: 24px;">
+<div style="flex: 1 1 360px; background: #EEF4F0; border-radius: 22px; padding: 36px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">High conservation value forest</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">PanNature assessed Dakruco’s high conservation value forest (HCVF); the HCVF report is updated every year.</p>
+</div>
+<div style="flex: 1 1 360px; background: #EEF4F0; border-radius: 22px; padding: 36px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">Biodiversity</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Flora and fauna inventories and migratory bird monitoring maps for the 19/8 and Phu Xuan plantations.</p>
+</div>
+<div style="flex: 1 1 360px; background: #EEF4F0; border-radius: 22px; padding: 36px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">Ecosystem restoration</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Native tree planting to restore forest at Phu Xuan, and the 2025–2030 ecosystem restoration plan.</p>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #DCE7E0;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+<div>
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Document library</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 42px; line-height: 1.15;">Sustainable rubber disclosures</h2>
+<p style="margin: 10px 0 0; font-size: 15px; color: #4A5A50;">54 documents: policies, plans, maps and monitoring reports.</p>
+</div>
+<div role="tablist" aria-label="Document groups" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 0 40px;">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="10">
+<a href="#" style="flex: 1 1 520px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<span style="font-size: 16px; line-height: 1.5;">{{d}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #0B6B43; white-space: nowrap;">PDF ↓</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+const groups = [
+{ label: 'Policies (20)', docs: ['Social responsibility policy', 'Child labour policy', 'Forced labour policy', 'Non-discrimination policy', 'Freedom of association and collective bargaining policy', 'Anti-harassment and abuse policy', 'Women workers policy', 'Working hours and annual leave policy', 'Occupational health and safety policy', 'Recruitment policy', 'Land use policy', 'Chemical use policy', 'Biodiversity policy', 'FSC-POL-01-004 commitment', 'FSC sustainable forest management commitment', 'FSC value chain commitment', 'Forest environment commitment', 'Health and safety commitment', 'Food safety policy', 'Anti-corruption policy'] },
+{ label: 'Plans & maps (10)', docs: ['Sustainable rubber forest management plan 2025–2030', 'Summary of the sustainable rubber forest management plan 2025–2030', 'Ecosystem restoration plan 2025–2030', 'Dakruco rubber plantation status map', 'FSC map 2025 – 19/8 Plantation', 'FSC map 2025 – Phu Xuan Plantation', 'FSC map 2025 – Cu M’gar Plantation', 'FSC map 2025 – Cu Kpo Plantation', 'Flora and fauna inventory – 19/8 Plantation', 'Flora and fauna inventory – Phu Xuan Plantation'] },
+{ label: 'Reports & assessments (10)', docs: ['PanNature HCVF assessment report', 'High conservation value forest (HCVF) report 2024', 'Social impact assessment report', 'EPI analysis report', 'Stakeholder consultation report on raw material origin', 'Environmental monitoring report', 'Transport monitoring report', 'Fire prevention monitoring report', 'Environmental and social risk assessment (Hexaconazole)', 'Sustainable forest management action plan'] },
+{ label: 'Archive 2023–2024 (14)', docs: ['Monitoring report Q3/2023', 'Monitoring report Q4/2023', 'Fire prevention monitoring report Q4/2023', 'High conservation value forest (HCVF) report 2023', 'HCVF report 2024', 'EPI analysis report 2023', 'Social impact assessment report 2023', 'Stakeholder consultation report 2023', 'Hexaconazole use risk assessment', 'Migratory bird distribution map – 19/8 Plantation (2023)', 'Migratory bird distribution map – Phu Xuan Plantation (2023)', 'Reforestation model 2023', 'Ecosystem restoration plan 2023–2027', 'Sustainable forest management plan 2023–2027'] }
+];
+const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
+const base = 'padding: 10px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
+return {
+pillars: [
+{ big: 'EUDR', title: 'Traceable to the plot', desc: 'Public due diligence statement and plantation maps.' },
+{ big: 'FSC', title: 'Chain-of-custody certification', desc: '2025 FSC maps for four plantations.' },
+{ big: 'HCVF', title: 'High conservation value forest', desc: 'Independently assessed by PanNature.' },
+{ big: '20', title: 'Public policies', desc: 'Labour, environment, land, anti-corruption.' }
+],
+tabs: groups.map((g, i) => ({ label: g.label, pick: () => this.setState({ tab: i }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') })),
+docs: groups[sel].docs
+};
+}
+}
+</script>
+</body>
+</html>

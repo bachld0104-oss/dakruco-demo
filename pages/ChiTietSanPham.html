@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Thông số kỹ thuật sản phẩm</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="sanpham" lang="vi" self="ChiTietSanPham" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 52px;">
+<nav aria-label="Đường dẫn" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChu.dc.html" style="color: #B9C7BC; text-decoration: none;">Trang chủ</a> / <a href="SanPham.dc.html" style="color: #B9C7BC; text-decoration: none;">Lĩnh vực &amp; Sản phẩm</a> / Thông số kỹ thuật</nav>
+<h1 style="margin: 18px 0 0; font-family: 'Noto Serif', serif; font-size: 52px; line-height: 1.1; font-weight: 800; max-width: 860px;">Thông số kỹ thuật cao su thiên nhiên</h1>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 720px;">8 chủng loại cao su khối SVR và 2 loại latex cô đặc. Chọn một chủng loại để xem tiêu chuẩn, ứng dụng, đóng gói và bảo quản.</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 24px;">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end;">
+<div style="flex: 1 1 560px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #6A766D;">CAO SU THIÊN NHIÊN DẠNG KHỐI (SVR)</div>
+<div role="tablist" aria-label="Chủng loại SVR" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+<sc-for list="{{block}}" as="g" hint-placeholder-count="8"><button type="button" role="tab" onClick="{{g.pick}}" style="{{g.style}}">{{g.code}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 0 1 300px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #6A766D;">LATEX CÔ ĐẶC (MỦ LY TÂM)</div>
+<div role="tablist" aria-label="Chủng loại latex" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+<sc-for list="{{latex}}" as="g" hint-placeholder-count="2"><button type="button" role="tab" onClick="{{g.pick}}" style="{{g.style}}">{{g.code}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 32px 72px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px;">
+<div style="border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; position: relative;">
+<img src="{{cur.img}}" alt="{{cur.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+<span style="position: absolute; left: 18px; bottom: 18px; background: #0A3D2A; color: #F7FAF8; border-radius: 6px; padding: 8px 14px; font-size: 14px; font-weight: 700;">{{cur.group}}</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 22px; padding: 28px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 40px; font-weight: 800; color: #0A3D2A;">{{cur.code}}</h2>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.75; color: #3A4A40;">{{cur.desc}}</p>
+<div style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">ỨNG DỤNG</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+<sc-for list="{{cur.uses}}" as="u" hint-placeholder-count="5"><span style="background: #EEF4F0; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600; color: #064E32;">{{u}}</span></sc-for>
+</div>
+<div style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">TÍNH NĂNG</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: #3A4A40;">{{cur.feat}}</p>
+</div>
+</div>
+
+<div style="flex: 1.4 1 540px; display: flex; flex-direction: column; gap: 20px;">
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 22px; overflow: hidden;">
+<div style="background: #0A3D2A; color: #F7FAF8; padding: 20px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">Tiêu chuẩn kỹ thuật · {{cur.code}}</h3>
+<span style="font-size: 13px; color: #C3E27D; font-weight: 700;">{{cur.std}}</span>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+<thead><tr style="background: #EEF4F0; text-align: left;"><th scope="col" style="padding: 12px 28px; font-weight: 700; color: #3A4A40;">Chỉ tiêu</th><th scope="col" style="padding: 12px 16px; font-weight: 700; color: #3A4A40; white-space: nowrap;">Giới hạn</th><th scope="col" style="padding: 12px 28px 12px 16px; font-weight: 700; color: #3A4A40; text-align: right;">Giá trị</th></tr></thead>
+<tbody>
+<sc-for list="{{cur.specs}}" as="s" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #E6EEE9;"><td style="padding: 13px 28px; line-height: 1.45;">{{s.k}}</td><td style="padding: 13px 16px; color: #6A766D; white-space: nowrap;">{{s.op}}</td><td style="padding: 13px 28px 13px 16px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;">{{s.v}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+<div style="flex: 1 1 260px; background: #EEF4F0; border-radius: 20px; padding: 24px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">ĐÓNG GÓI</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{{cur.pack}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; color: #4A5A50;">Xuất xứ: Việt Nam</p>
+</div>
+<div style="flex: 1 1 260px; background: #EEF4F0; border-radius: 20px; padding: 24px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">BẢO QUẢN</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{{cur.store}}</p>
+</div>
+</div>
+
+<div style="background: #0B6B43; color: #F7FAF8; border-radius: 20px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<div style="flex: 1 1 320px;">
+<div style="font-size: 20px; font-weight: 700;">Cần COA hoặc báo giá {{cur.code}}?</div>
+<div style="font-size: 15px; color: #D7EADF; margin-top: 6px;">Gửi số lượng, cảng đến và thời gian giao hàng mong muốn.</div>
+</div>
+<a href="LienHe.dc.html" style="background: #F7FAF8; color: #13201A; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Yêu cầu báo giá</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">So sánh nhanh các chủng loại SVR</h2>
+<p style="margin: 8px 0 0; font-size: 15px; color: #4A5A50;">Giá trị tối đa (%) theo khối lượng, trừ Po, PRI và độ nhớt Mooney.</p>
+<div style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums;">
+<thead><tr style="background: #0A3D2A; color: #F7FAF8; text-align: right;"><th scope="col" style="padding: 14px 20px; text-align: left;">Chủng loại</th><th scope="col" style="padding: 14px 12px;">Chất bẩn</th><th scope="col" style="padding: 14px 12px;">Tro</th><th scope="col" style="padding: 14px 12px;">Nitơ</th><th scope="col" style="padding: 14px 12px;">Bay hơi</th><th scope="col" style="padding: 14px 12px;">Po ≥</th><th scope="col" style="padding: 14px 12px;">PRI ≥</th><th scope="col" style="padding: 14px 20px 14px 12px;">Mooney</th></tr></thead>
+<tbody>
+<sc-for list="{{compare}}" as="r" hint-placeholder-count="8">
+<tr style="{{r.row}}"><th scope="row" style="padding: 13px 20px; text-align: left; font-weight: 700;">{{r.code}}</th><td style="padding: 13px 12px; text-align: right;">{{r.d}}</td><td style="padding: 13px 12px; text-align: right;">{{r.a}}</td><td style="padding: 13px 12px; text-align: right;">{{r.n}}</td><td style="padding: 13px 12px; text-align: right;">{{r.vm}}</td><td style="padding: 13px 12px; text-align: right;">{{r.po}}</td><td style="padding: 13px 12px; text-align: right;">{{r.pri}}</td><td style="padding: 13px 20px 13px 12px; text-align: right;">{{r.mv}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6A766D;">Nguồn: trang sản phẩm trên website dakruco.com. Phiếu kiểm nghiệm (COA) từng lô được gửi kèm hợp đồng.</p>
+</section>
+
+<dc-import name="Footer" lang="vi" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+const IMG_SVR = 'img/mu-cao-su.jpg';
+const IMG_LATEX = 'img/cao-mu.jpg';
+const STORE_SVR = 'Kho có mái che, khô ráo, sạch, tránh ánh nắng trực tiếp và mối mọt. Pallet xếp chồng không quá ba lớp.';
+const STORE_LATEX = 'Bồn lưu trữ có thước đo số lượng; khử trùng triệt để bằng dung dịch formol 5% hoặc phun sương formol nguyên chất khắp bề mặt bồn trước khi dùng.';
+const PACK = '35 kg/bành, 1.260 kg/pallet, bọc trong túi PE.';
+const PACK_C = PACK + ' 16 pallet/container.';
+const LIGHT = 'Sáng màu, sạch, độ kéo dãn cao, chịu lão hóa nhiệt tốt.';
+const USE_LIGHT = ['Giày dép', 'Ruột xe đạp', 'Băng keo', 'Sản phẩm y tế', 'Vòng đệm', 'Bộ phận cao su xe hơi'];
+const USE_TYRE = ['Lốp xe (phối RSS, CV50)', 'Sản phẩm GP đa dụng'];
+const svr = (d, a, n, vm, po, pri, extra) => [
+{ k: 'Hàm lượng chất bẩn (%)', op: 'không lớn hơn', v: d },
+{ k: 'Hàm lượng tro (%)', op: 'không lớn hơn', v: a },
+{ k: 'Hàm lượng nitơ (%)', op: 'không lớn hơn', v: n },
+{ k: 'Hàm lượng chất bay hơi (%)', op: 'không lớn hơn', v: vm },
+{ k: 'Độ dẻo đầu (Po)', op: 'không nhỏ hơn', v: po },
+{ k: 'Chỉ số duy trì độ dẻo (PRI)', op: 'không nhỏ hơn', v: pri }
+].concat(extra || []);
+const latex = (nh3op, nh3) => [
+{ k: 'Tổng hàm lượng chất rắn TSC, % (m/m)', op: 'không nhỏ hơn', v: '61,5' },
+{ k: 'Hàm lượng cao su khô DRC, % (m/m)', op: 'không nhỏ hơn', v: '60,0' },
+{ k: 'Chất không phải cao su, % (m/m)', op: 'không lớn hơn', v: '2,0' },
+{ k: 'Độ kiềm NH₃, % (m/m) latex cô đặc', op: nh3op, v: nh3 },
+{ k: 'Tính ổn định cơ học (giây)', op: 'không nhỏ hơn', v: '650' },
+{ k: 'Hàm lượng chất đông kết, % tổng chất rắn', op: 'không lớn hơn', v: '0,05' },
+{ k: 'Hàm lượng đồng, mg/kg tổng chất rắn', op: 'không lớn hơn', v: '8' },
+{ k: 'Hàm lượng mangan, mg/kg tổng chất rắn', op: 'không lớn hơn', v: '8' },
+{ k: 'Hàm lượng cặn, % tổng chất rắn', op: 'không lớn hơn', v: '0,10' },
+{ k: 'Trị số acid béo bay hơi (VFA)', op: 'không lớn hơn', v: '0,20' },
+{ k: 'Trị số KOH', op: 'không lớn hơn', v: '1,0' }
+];
+const mooney = v => ({ k: 'Độ nhớt Mooney ML (1′+4′) 100 °C', op: 'trong khoảng', v });
+const grades = [
+{ code: 'SVR 3L', std: 'TCVN 3769', desc: 'Sản xuất hoàn toàn từ mủ nước bảo quản bằng amoniac hoặc sodium sulfite, đông tụ bằng axit formic, cán, rửa, băm, sấy và ép khối. Màu sáng, ít chất bẩn, không mùi.', uses: USE_LIGHT, feat: LIGHT, pack: PACK, specs: svr('0,03', '0,50', '0,60', '0,80', '35', '60', [{ k: 'Chỉ số màu (mẫu đơn)', op: 'không lớn hơn', v: '6' }]) },
+{ code: 'SVR L', std: 'TCVN 3769', desc: 'Cao su thiên nhiên chất lượng cao, sản xuất hoàn toàn từ mủ nước bảo quản bằng amoniac hoặc sodium sulfite, đông tụ bằng axit formic. Màu rất sáng, hàm lượng chất bẩn thấp, không mùi.', uses: ['Sản phẩm màu sáng', 'Sản phẩm y tế', 'Hàng tiêu dùng'], feat: 'Màu rất sáng, độ sạch cao, không mùi.', pack: PACK_C, specs: svr('0,02', '0,40', '0,60', '0,80', '35', '60', [{ k: 'Độ rộng giữa các mẫu màu', op: 'không lớn hơn', v: '4' }]) },
+{ code: 'SVR 5', std: 'TCVN 3769', desc: 'Cao su định chuẩn chất lượng cao, giới hạn chất bẩn thấp, phù hợp sản phẩm kỹ thuật và hàng tiêu dùng.', uses: USE_LIGHT, feat: LIGHT, pack: PACK_C, specs: svr('0,05', '0,60', '0,60', '0,80', '30', '60') },
+{ code: 'SVR CV60', std: 'TCVN 3769', desc: 'Quy trình như SVR 3L, thêm hóa chất ở công đoạn đánh đông để ổn định độ nhớt. Mềm dẻo, bám dính tốt, cán luyện tốn ít năng lượng, sản phẩm đồng đều.', uses: ['Dây thun', 'Keo dán', 'Mặt hông lốp xe', 'Mặt vợt bóng bàn', 'Sản phẩm y tế'], feat: LIGHT, pack: PACK, specs: svr('0,02', '0,40', '0,60', '0,80', '–', '60', [mooney('60 ± 5')]) },
+{ code: 'SVR CV50', std: 'TCVN · VN01', desc: 'Độ nhớt không đổi, mềm dẻo, bám dính tốt; ứng dụng rộng trong ngành kỹ thuật và hàng tiêu dùng trong nước và quốc tế.', uses: USE_LIGHT, feat: LIGHT, pack: PACK_C, specs: svr('0,02', '0,40', '0,60', '0,80', '–', '60', [mooney('50 ± 5')]) },
+{ code: 'SVR 10', std: 'TCVN 3769', desc: 'Sản xuất từ mủ đông, mủ tạp, qua quá trình thuần thục nên cao su cứng. Trong công nghiệp lốp xe được phối trộn với RSS cấp thấp, CV50 hoặc các cấp từ latex.', uses: ['Lốp xe', 'Giày dép', 'Ruột xe đạp', 'Băng keo', 'Vòng đệm'], feat: 'Cứng, ổn định, phù hợp phối trộn cho sản phẩm GP.', pack: PACK, specs: svr('0,08', '0,60', '0,60', '0,80', '30', '50') },
+{ code: 'SVR 10CV', std: 'TCVN 3769', desc: 'Cao su từ mủ đông, mủ tạp có độ nhớt ổn định. Phối với RSS cấp thấp, CV50 hoặc các cấp từ latex tạo sản phẩm GP cho công nghệ lốp xe.', uses: USE_TYRE.concat(['Giày dép', 'Băng keo']), feat: 'Độ nhớt ổn định giữa các lô.', pack: PACK_C, specs: svr('0,08', '0,60', '0,60', '0,80', '–', '50', [mooney('60 (+7/−5)')]) },
+{ code: 'SVR 20', std: 'TCVN 3769', desc: 'Sản xuất từ mủ đông, mủ tạp; cao su cứng, dùng chủ yếu trong công nghiệp lốp xe khi phối trộn với RSS, CV50 và các cấp từ latex.', uses: USE_TYRE, feat: 'Cứng, giá thành hợp lý cho sản xuất khối lượng lớn.', pack: PACK_C, specs: svr('0,16', '0,80', '0,60', '0,80', '30', '40') }
+].map(g => ({ ...g, group: 'Cao su khối SVR', img: IMG_SVR, alt: 'Bành cao su khối SVR', store: STORE_SVR }));
+const lat = [
+{ code: 'Latex HA', std: 'Amoniac cao', specs: latex('không nhỏ hơn', '0,60') },
+{ code: 'Latex LA', std: 'Amoniac thấp · VN01', specs: latex('không lớn hơn', '0,29') }
+].map(g => ({ ...g, group: 'Latex cô đặc', img: IMG_LATEX, alt: 'Mủ cao su nước chảy vào chén hứng', store: STORE_LATEX, pack: 'Quy cách giao hàng thỏa thuận theo hợp đồng.', feat: 'Dạng lỏng chứa hạt cao su phân tán, thuận lợi cho định hình sản phẩm.', desc: 'Mủ cao su được ly tâm bằng máy ly tâm đĩa, tách bớt nước để đạt hàm lượng cao su mong muốn. Ứng dụng rộng rãi trong kỹ thuật và đời sống.', uses: ['Nệm', 'Găng tay y tế', 'Găng tay kỹ thuật', 'Keo dán', 'Bong bóng'] }));
+const all = grades.concat(lat);
+const picked = (this.state && this.state.picked != null) ? this.state.picked : 0;
+const base = 'padding: 10px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 44px; ';
+const mk = (g, i) => ({ code: g.code, pick: () => this.setState({ picked: i }), style: base + (i === picked ? 'background: #0B6B43; color: #F7FAF8; border: 2px solid #0B6B43;' : 'background: #FFFFFF; color: #13201A; border: 2px solid #DCE7E0;') });
+const val = (g, i) => g.specs[i] ? g.specs[i].v : '–';
+const mv = g => { const m = g.specs.find(s => s.k.indexOf('Mooney') >= 0); return m ? m.v : '–'; };
+return {
+block: grades.map((g, i) => mk(g, i)),
+latex: lat.map((g, i) => mk(g, i + grades.length)),
+cur: all[picked],
+compare: grades.map((g, i) => ({ code: g.code, d: val(g, 0), a: val(g, 1), n: val(g, 2), vm: val(g, 3), po: val(g, 4), pri: val(g, 5), mv: mv(g), row: 'border-top: 1px solid #E6EEE9; ' + (i === picked ? 'background: #E4F2E9; color: #064E32;' : '') }))
+};
+}
+}
+</script>
+</body>
+</html>

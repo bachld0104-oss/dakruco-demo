@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Technical specifications</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="sanpham" lang="en" self="ChiTietSanPham" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 52px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChuEN.dc.html" style="color: #B9C7BC; text-decoration: none;">Home</a> / <a href="SanPhamEN.dc.html" style="color: #B9C7BC; text-decoration: none;">Business &amp; products</a> / Specifications</nav>
+<h1 style="margin: 18px 0 0; font-family: 'Noto Serif', serif; font-size: 52px; line-height: 1.1; font-weight: 800; max-width: 860px;">Natural rubber specifications</h1>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 720px;">8 grades of SVR block rubber and 2 concentrated latex grades. Choose a grade to see its standard, applications, packing and storage.</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 24px;">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end;">
+<div style="flex: 1 1 560px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #6A766D;">SVR BLOCK NATURAL RUBBER</div>
+<div role="tablist" aria-label="SVR grades" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+<sc-for list="{{block}}" as="g" hint-placeholder-count="8"><button type="button" role="tab" onClick="{{g.pick}}" style="{{g.style}}">{{g.code}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 0 1 300px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #6A766D;">CONCENTRATED LATEX (CENTRIFUGED)</div>
+<div role="tablist" aria-label="Latex grades" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+<sc-for list="{{latex}}" as="g" hint-placeholder-count="2"><button type="button" role="tab" onClick="{{g.pick}}" style="{{g.style}}">{{g.code}}</button></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 16px 32px 72px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px;">
+<div style="border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; position: relative;">
+<img src="{{cur.img}}" alt="{{cur.alt}}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+<span style="position: absolute; left: 18px; bottom: 18px; background: #0A3D2A; color: #F7FAF8; border-radius: 6px; padding: 8px 14px; font-size: 14px; font-weight: 700;">{{cur.group}}</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 22px; padding: 28px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 40px; font-weight: 800; color: #0A3D2A;">{{cur.code}}</h2>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.75; color: #3A4A40;">{{cur.desc}}</p>
+<div style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">APPLICATIONS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+<sc-for list="{{cur.uses}}" as="u" hint-placeholder-count="5"><span style="background: #EEF4F0; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600; color: #064E32;">{{u}}</span></sc-for>
+</div>
+<div style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">PROPERTIES</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: #3A4A40;">{{cur.feat}}</p>
+</div>
+</div>
+
+<div style="flex: 1.4 1 540px; display: flex; flex-direction: column; gap: 20px;">
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 22px; overflow: hidden;">
+<div style="background: #0A3D2A; color: #F7FAF8; padding: 20px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">Technical standard · {{cur.code}}</h3>
+<span style="font-size: 13px; color: #C3E27D; font-weight: 700;">{{cur.std}}</span>
+</div>
+<table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+<thead><tr style="background: #EEF4F0; text-align: left;"><th scope="col" style="padding: 12px 28px; font-weight: 700; color: #3A4A40;">Parameter</th><th scope="col" style="padding: 12px 16px; font-weight: 700; color: #3A4A40; white-space: nowrap;">Limit</th><th scope="col" style="padding: 12px 28px 12px 16px; font-weight: 700; color: #3A4A40; text-align: right;">Value</th></tr></thead>
+<tbody>
+<sc-for list="{{cur.specs}}" as="s" hint-placeholder-count="8">
+<tr style="border-top: 1px solid #E6EEE9;"><td style="padding: 13px 28px; line-height: 1.45;">{{s.k}}</td><td style="padding: 13px 16px; color: #6A766D; white-space: nowrap;">{{s.op}}</td><td style="padding: 13px 28px 13px 16px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;">{{s.v}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+<div style="flex: 1 1 260px; background: #EEF4F0; border-radius: 20px; padding: 24px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">PACKING</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{{cur.pack}}</p>
+<p style="margin: 10px 0 0; font-size: 14px; color: #4A5A50;">Origin: Vietnam</p>
+</div>
+<div style="flex: 1 1 260px; background: #EEF4F0; border-radius: 20px; padding: 24px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">STORAGE</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65;">{{cur.store}}</p>
+</div>
+</div>
+
+<div style="background: #0B6B43; color: #F7FAF8; border-radius: 20px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<div style="flex: 1 1 320px;">
+<div style="font-size: 20px; font-weight: 700;">Need a COA or quotation for {{cur.code}}?</div>
+<div style="font-size: 15px; color: #D7EADF; margin-top: 6px;">Send the volume, destination port and preferred delivery time.</div>
+</div>
+<a href="LienHeEN.dc.html" style="background: #F7FAF8; color: #13201A; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Request a quote</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">SVR grades at a glance</h2>
+<p style="margin: 8px 0 0; font-size: 15px; color: #4A5A50;">Maximum values (% by mass), except Po, PRI and Mooney viscosity.</p>
+<div style="margin-top: 20px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums;">
+<thead><tr style="background: #0A3D2A; color: #F7FAF8; text-align: right;"><th scope="col" style="padding: 14px 20px; text-align: left;">Grade</th><th scope="col" style="padding: 14px 12px;">Dirt</th><th scope="col" style="padding: 14px 12px;">Ash</th><th scope="col" style="padding: 14px 12px;">Nitrogen</th><th scope="col" style="padding: 14px 12px;">Volatile</th><th scope="col" style="padding: 14px 12px;">Po ≥</th><th scope="col" style="padding: 14px 12px;">PRI ≥</th><th scope="col" style="padding: 14px 20px 14px 12px;">Mooney</th></tr></thead>
+<tbody>
+<sc-for list="{{compare}}" as="r" hint-placeholder-count="8">
+<tr style="{{r.row}}"><th scope="row" style="padding: 13px 20px; text-align: left; font-weight: 700;">{{r.code}}</th><td style="padding: 13px 12px; text-align: right;">{{r.d}}</td><td style="padding: 13px 12px; text-align: right;">{{r.a}}</td><td style="padding: 13px 12px; text-align: right;">{{r.n}}</td><td style="padding: 13px 12px; text-align: right;">{{r.vm}}</td><td style="padding: 13px 12px; text-align: right;">{{r.po}}</td><td style="padding: 13px 12px; text-align: right;">{{r.pri}}</td><td style="padding: 13px 20px 13px 12px; text-align: right;">{{r.mv}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6A766D;">Source: product pages on dakruco.com. A certificate of analysis (COA) for each lot accompanies the contract.</p>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+const IMG_SVR = 'img/mu-cao-su.jpg';
+const IMG_LATEX = 'img/cao-mu.jpg';
+const STORE_SVR = 'Covered, dry, clean warehouse away from direct sunlight and termites. Pallets stacked no more than three high.';
+const STORE_LATEX = 'Storage tanks with level gauges; thoroughly disinfect with 5% formalin solution, or mist pure formalin over the whole inner surface, before use.';
+const PACK = '35 kg/bale, 1,260 kg/pallet, wrapped in PE bags.';
+const PACK_C = PACK + ' 16 pallets/container.';
+const LIGHT = 'Light colour, clean, high tensile strength, good heat-ageing resistance.';
+const USE_LIGHT = ['Footwear', 'Bicycle tubes', 'Adhesive tape', 'Medical goods', 'Gaskets', 'Automotive rubber parts'];
+const USE_TYRE = ['Tyres (blended with RSS, CV50)', 'GP compounds'];
+const svr = (d, a, n, vm, po, pri, extra) => [
+{ k: 'Dirt content (%)', op: 'max.', v: d },
+{ k: 'Ash content (%)', op: 'max.', v: a },
+{ k: 'Nitrogen content (%)', op: 'max.', v: n },
+{ k: 'Volatile matter (%)', op: 'max.', v: vm },
+{ k: 'Initial plasticity (Po)', op: 'min.', v: po },
+{ k: 'Plasticity retention index (PRI)', op: 'min.', v: pri }
+].concat(extra || []);
+const latex = (nh3op, nh3) => [
+{ k: 'Total solids content TSC, % (m/m)', op: 'min.', v: '61.5' },
+{ k: 'Dry rubber content DRC, % (m/m)', op: 'min.', v: '60.0' },
+{ k: 'Non-rubber solids, % (m/m)', op: 'max.', v: '2.0' },
+{ k: 'Alkalinity NH₃, % (m/m) on latex', op: nh3op, v: nh3 },
+{ k: 'Mechanical stability time (s)', op: 'min.', v: '650' },
+{ k: 'Coagulum content, % of total solids', op: 'max.', v: '0.05' },
+{ k: 'Copper, mg/kg of total solids', op: 'max.', v: '8' },
+{ k: 'Manganese, mg/kg of total solids', op: 'max.', v: '8' },
+{ k: 'Sludge content, % of total solids', op: 'max.', v: '0.10' },
+{ k: 'Volatile fatty acid number (VFA)', op: 'max.', v: '0.20' },
+{ k: 'KOH number', op: 'max.', v: '1.0' }
+];
+const mooney = v => ({ k: 'Mooney viscosity ML (1′+4′) 100 °C', op: 'range', v });
+const grades = [
+{ code: 'SVR 3L', std: 'TCVN 3769', desc: 'Made entirely from field latex preserved with ammonia or sodium sulphite, coagulated with formic acid, then milled, washed, shredded, dried and baled. Light colour, low dirt, odourless.', uses: USE_LIGHT, feat: LIGHT, pack: PACK, specs: svr('0.03', '0.50', '0.60', '0.80', '35', '60', [{ k: 'Colour index (single sample)', op: 'max.', v: '6' }]) },
+{ code: 'SVR L', std: 'TCVN 3769', desc: 'High-quality natural rubber made entirely from field latex preserved with ammonia or sodium sulphite and coagulated with formic acid. Very light colour, low dirt, odourless.', uses: ['Light-coloured goods', 'Medical goods', 'Consumer goods'], feat: 'Very light colour, very clean, odourless.', pack: PACK_C, specs: svr('0.02', '0.40', '0.60', '0.80', '35', '60', [{ k: 'Colour range between samples', op: 'max.', v: '4' }]) },
+{ code: 'SVR 5', std: 'TCVN 3769', desc: 'High-quality technically specified rubber with a low dirt limit, suited to technical and consumer goods.', uses: USE_LIGHT, feat: LIGHT, pack: PACK_C, specs: svr('0.05', '0.60', '0.60', '0.80', '30', '60') },
+{ code: 'SVR CV60', std: 'TCVN 3769', desc: 'Processed like SVR 3L, with a chemical added at coagulation to stabilise viscosity. Soft with good tack, low mixing energy and consistent results.', uses: ['Elastic bands', 'Adhesives', 'Tyre sidewalls', 'Table-tennis bat rubbers', 'Medical goods'], feat: LIGHT, pack: PACK, specs: svr('0.02', '0.40', '0.60', '0.80', '–', '60', [mooney('60 ± 5')]) },
+{ code: 'SVR CV50', std: 'TCVN · VN01', desc: 'Constant viscosity, soft with good tack; widely used in technical and consumer goods at home and abroad.', uses: USE_LIGHT, feat: LIGHT, pack: PACK_C, specs: svr('0.02', '0.40', '0.60', '0.80', '–', '60', [mooney('50 ± 5')]) },
+{ code: 'SVR 10', std: 'TCVN 3769', desc: 'Made from cup lump and field coagulum and matured, giving a hard rubber. In tyre making it is blended with low-grade RSS, CV50 or latex grades.', uses: ['Tyres', 'Footwear', 'Bicycle tubes', 'Adhesive tape', 'Gaskets'], feat: 'Hard and stable, suited to blending for GP compounds.', pack: PACK, specs: svr('0.08', '0.60', '0.60', '0.80', '30', '50') },
+{ code: 'SVR 10CV', std: 'TCVN 3769', desc: 'Viscosity-stabilised rubber from cup lump and field coagulum. Blended with low-grade RSS, CV50 or latex grades for GP tyre compounds.', uses: USE_TYRE.concat(['Footwear', 'Adhesive tape']), feat: 'Consistent viscosity from lot to lot.', pack: PACK_C, specs: svr('0.08', '0.60', '0.60', '0.80', '–', '50', [mooney('60 (+7/−5)')]) },
+{ code: 'SVR 20', std: 'TCVN 3769', desc: 'Made from cup lump and field coagulum; a hard rubber used mainly in tyres, blended with RSS, CV50 and latex grades.', uses: USE_TYRE, feat: 'Hard and cost-effective for high-volume production.', pack: PACK_C, specs: svr('0.16', '0.80', '0.60', '0.80', '30', '40') }
+].map(g => ({ ...g, group: 'SVR block rubber', img: IMG_SVR, alt: 'Bales of SVR block rubber', store: STORE_SVR }));
+const lat = [
+{ code: 'Latex HA', std: 'High ammonia', specs: latex('min.', '0.60') },
+{ code: 'Latex LA', std: 'Low ammonia · VN01', specs: latex('max.', '0.29') }
+].map(g => ({ ...g, group: 'Concentrated latex', img: IMG_LATEX, alt: 'Latex flowing into a collection cup', store: STORE_LATEX, pack: 'Delivery format agreed in the contract.', feat: 'A liquid dispersion of rubber particles, easy to shape into products.', desc: 'Field latex is concentrated in disc centrifuges, removing water to reach the target rubber content. Widely used in industry and everyday products.', uses: ['Mattresses', 'Medical gloves', 'Technical gloves', 'Adhesives', 'Balloons'] }));
+const all = grades.concat(lat);
+const picked = (this.state && this.state.picked != null) ? this.state.picked : 0;
+const base = 'padding: 10px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 44px; ';
+const mk = (g, i) => ({ code: g.code, pick: () => this.setState({ picked: i }), style: base + (i === picked ? 'background: #0B6B43; color: #F7FAF8; border: 2px solid #0B6B43;' : 'background: #FFFFFF; color: #13201A; border: 2px solid #DCE7E0;') });
+const val = (g, i) => g.specs[i] ? g.specs[i].v : '–';
+const mv = g => { const m = g.specs.find(s => s.k.indexOf('Mooney') >= 0); return m ? m.v : '–'; };
+return {
+block: grades.map((g, i) => mk(g, i)),
+latex: lat.map((g, i) => mk(g, i + grades.length)),
+cur: all[picked],
+compare: grades.map((g, i) => ({ code: g.code, d: val(g, 0), a: val(g, 1), n: val(g, 2), vm: val(g, 3), po: val(g, 4), pri: val(g, 5), mv: mv(g), row: 'border-top: 1px solid #E6EEE9; ' + (i === picked ? 'background: #E4F2E9; color: #064E32;' : '') }))
+};
+}
+}
+</script>
+</body>
+</html>

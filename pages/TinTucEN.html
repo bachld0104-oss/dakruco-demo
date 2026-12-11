@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - News</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="tintuc" lang="en" self="TinTuc" hint-size="100%,124px"></dc-import>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 40px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A766D;"><a href="TrangChuEN.dc.html" style="color: #6A766D; text-decoration: none;">Home</a> / News</nav>
+<h1 style="margin: 18px 0 0; font-family: 'Noto Serif', serif; font-size: 56px; line-height: 1.08; font-weight: 800;">News &amp; announcements</h1>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 64px;">
+<a href="#" style="display: flex; flex-wrap: wrap; background: #0A3D2A; color: #F7FAF8; border-radius: 26px; overflow: hidden; text-decoration: none;">
+<div style="flex: 1 1 560px; min-height: 360px; position: relative;"><img src="img/vuon-cao-su.jpg" alt="Rubber plantation" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+<div style="flex: 1 1 420px; padding: 44px; display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+<span style="align-self: flex-start; background: #C3E27D; color: #13201A; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700;">Featured event · 04/12/2026</span>
+<span style="font-family: 'Noto Serif', serif; font-size: 36px; font-weight: 800; line-height: 1.18;">Dakmoruco marks 20 years of growth in Mondulkiri</span>
+<span style="font-size: 16px; line-height: 1.7; color: #DCE4DD;">In Mondulkiri province, Kingdom of Cambodia, Dak Lak – Mondulkiri Rubber Development Co., Ltd. (Dakmoruco) celebrated 20 years since its founding.</span>
+<span style="font-weight: 700; color: #C3E27D; font-size: 16px;">Read more →</span>
+</div>
+</a>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px;">
+<div role="tablist" aria-label="Categories" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #DCE7E0;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px;">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="6">
+<a href="#" style="flex: 1 1 340px; max-width: 376px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
+<div style="{{n.tile}}"><span style="font-family: 'Noto Serif', serif; font-size: 24px; font-weight: 800;">{{n.cat}}</span><span aria-hidden="true" style="font-size: 30px; line-height: 1;">{{n.badge}}</span></div>
+<div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+<span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{n.date}}</span>
+<span style="font-size: 18px; font-weight: 700; line-height: 1.45;">{{n.title}}</span>
+<span style="font-size: 13px; color: #6A766D;">{{n.src}}</span>
+<span style="font-size: 15px; font-weight: 600; color: #0B6B43; margin-top: auto; padding-top: 6px;">{{n.foot}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: center; margin-top: 32px;"><button type="button" onClick="{{showMore}}" style="min-height: 48px; padding: 0 26px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">{{moreLabel}}</button></div>
+</sc-if>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
+<div style="background: #EEF4F0; border-radius: 24px; padding: 40px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; justify-content: space-between;">
+<div style="flex: 1 1 400px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">Get tender notices &amp; news</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #3A4A40;">Requests for quotation, invitations to bid and company news, sent to your inbox.</p>
+</div>
+<form style="flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 10px;">
+<label for="email-tin" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Email</label>
+<input id="email-tin" type="email" placeholder="Your email" style="flex: 1 1 240px; min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 6px; padding: 0 20px; font-family: inherit; font-size: 16px; background: #F7FAF8;">
+<button type="button" style="min-height: 50px; padding: 0 24px; border: none; border-radius: 6px; background: #0A3D2A; color: #F7FAF8; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">Subscribe</button>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+const tile = 'height: 150px; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px 24px; box-sizing: border-box; ';
+const look = {
+'Events': tile + 'background: #0A3D2A; color: #F7FAF8;',
+'Tenders': tile + 'background: #0B6B43; color: #F7FAF8;',
+'Market': tile + 'background: #EEF4F0; color: #0A3D2A;',
+'Party & unions': tile + 'background: #7A2E2A; color: #FFF6EE;',
+'Community': tile + 'background: #C3E27D; color: #13201A;',
+'Video': tile + 'background: #13201A; color: #F7FAF8;'
+};
+const all = [
+{ cat: 'Events', date: '04/12/2026', title: 'Dakmoruco marks 20 years of growth in Mondulkiri' },
+{ cat: 'Tenders', date: 'December 2026', title: 'Invitation to bid (round 2): purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation' },
+{ cat: 'Tenders', date: 'December 2026', title: 'Request for quotation: plantation maintenance supplies for 2027' },
+{ cat: 'Events', date: '2026', title: 'Dakruco rewards two units for exceeding their 2026 plan' },
+{ cat: 'Video', date: '21/06/2023', title: 'General Meeting of Shareholders of Dak Lak Rubber JSC', src: 'Source: DRT.VN' },
+{ cat: 'Party & unions', date: '20/10/2026', title: 'Celebrating Vietnamese Women’s Day, 20 October' },
+{ cat: 'Market', date: '18/11/2026', title: 'Rubber prices fall across the board with oil' },
+{ cat: 'Tenders', date: 'November 2026', title: 'Invitation to bid: purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation' },
+{ cat: 'Tenders', date: '2026', title: 'Decision approving the contractor for latex collection cups (0.75 litre)' },
+{ cat: 'Tenders', date: '2026', title: 'Decision approving the contractor for plastic pallets' },
+{ cat: 'Events', date: '05/10/2026', title: 'Delegation from Champasak province (Laos) visits Dakruco' },
+{ cat: 'Events', date: '02/10/2026', title: 'Dakruco completes its nine-month plan and accelerates into Q4' },
+{ cat: 'Market', date: '30/06/2026', title: 'Japanese rubber prices edge up on oil' },
+{ cat: 'Market', date: '26/06/2026', title: 'World rubber prices move in mixed directions' },
+{ cat: 'Market', date: '25/06/2026', title: 'Rubber prices drop sharply on SHFE and SGX' },
+{ cat: 'Community', date: '19/08/2024', title: 'Handing over 2024 “Charity Houses”' },
+{ cat: 'Party & unions', date: '10/07/2024', title: 'Briefing on Politburo Regulation 144 and Directive 35' },
+{ cat: 'Community', date: '08/07/2024', title: '“Pink Holiday” volunteer campaign at Dakmoruco' },
+{ cat: 'Video', date: '21/06/2022', title: 'Certified sustainable rubber raises export value', src: 'Source: VTV' },
+{ cat: 'Video', date: '23/05/2022', title: 'Meeting with workers during Workers’ Month 2022', src: 'Source: DRT Dak Lak' }
+];
+const cats = [['All', null], ['Events', 'Events'], ['Tenders & bids', 'Tenders'], ['Market', 'Market'], ['Party & unions', 'Party & unions'], ['Community', 'Community'], ['Video', 'Video']];
+const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
+const more = !!(this.state && this.state.more);
+const base = 'padding: 9px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
+const list = cats[sel][1] ? all.filter(n => n.cat === cats[sel][1]) : all;
+const shown = more ? list : list.slice(0, 9);
+return {
+tabs: cats.map(([label], i) => ({ label, pick: () => this.setState({ tab: i, more: false }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') })),
+items: shown.map(n => ({ ...n, tile: look[n.cat], badge: n.cat === 'Video' ? '▶' : '', foot: n.cat === 'Video' ? 'Watch video →' : 'Read more →', src: n.src || '' })),
+hasMore: list.length > shown.length,
+moreLabel: 'Show ' + (list.length - shown.length) + ' more',
+showMore: () => this.setState({ more: true })
+};
+}
+}
+</script>
+</body>
+</html>

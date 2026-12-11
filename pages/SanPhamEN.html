@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Business and products</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="sanpham" lang="en" self="SanPham" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChuEN.dc.html" style="color: #B9C7BC; text-decoration: none;">Home</a> / Business &amp; products</nav>
+<h1 style="margin: 20px 0 0; font-family: 'Noto Serif', serif; font-size: 60px; line-height: 1.08; font-weight: 800; max-width: 820px;">One closed-loop value chain</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 680px;">From plantation to factory, from latex to timber, fruit and services, every product can be traced to its origin.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px;">
+<a href="#cao-su" style="background: #F7FAF8; color: #13201A; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Natural rubber</a>
+<a href="#chi-thun" style="border: 1px solid #3F7A5E; color: #F7FAF8; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Rubber thread</a>
+<a href="#go" style="border: 1px solid #3F7A5E; color: #F7FAF8; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Rubberwood</a>
+<a href="#nong-san" style="border: 1px solid #3F7A5E; color: #F7FAF8; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Produce</a>
+<a href="#khach-san" style="border: 1px solid #3F7A5E; color: #F7FAF8; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Hotels</a>
+<a href="#dau-tu" style="border: 1px solid #3F7A5E; color: #F7FAF8; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Investment</a>
+<a href="#dich-vu" style="border: 1px solid #3F7A5E; color: #F7FAF8; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;">Technical &amp; credit</a>
+</div>
+</div>
+</section>
+
+<section id="cao-su" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 72px;">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 1 1 420px; border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1; max-height: 500px;"><img src="img/cao-mu.jpg" alt="Worker tapping a rubber tree" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
+<div style="flex: 1 1 480px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">01 · Core business</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 44px; line-height: 1.12;">Natural rubber</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #3A4A40;">Technically specified SVR rubber and centrifuged latex from plantations in Cu M’gar, Cu Kuin and Krong Buk. Products carry the Vietnam Rubber trademark and are exported to Germany, the Netherlands, Finland, Spain, Belgium and the United States.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;">
+<span style="background: #EEF4F0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;">Vietnam Rubber trademark</span>
+<span style="background: #EEF4F0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;">FSC CoC</span>
+<span style="background: #EEF4F0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;">EUDR dossier</span>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 64px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 24px; padding: 36px; display: flex; flex-wrap: wrap; gap: 32px;">
+<div style="flex: 1 1 420px;">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700;">Choose a grade to see its properties</h3>
+<div style="margin-top: 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #6A766D;">SVR BLOCK RUBBER</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+<sc-for list="{{block}}" as="g" hint-placeholder-count="8"><button type="button" onClick="{{g.pick}}" style="{{g.style}}">{{g.code}}</button></sc-for>
+</div>
+<div style="margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #6A766D;">CENTRIFUGED LATEX</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+<sc-for list="{{latex}}" as="g" hint-placeholder-count="2"><button type="button" onClick="{{g.pick}}" style="{{g.style}}">{{g.code}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 420px; background: #0A3D2A; color: #F7FAF8; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #C3E27D;">{{cur.group}}</div>
+<div style="font-family: 'Noto Serif', serif; font-size: 36px; font-weight: 800;">{{cur.code}}</div>
+<div style="font-size: 16px; line-height: 1.65; color: #DCE4DD;">{{cur.desc}}</div>
+<div style="font-size: 14px; font-weight: 700; color: #C3E27D; margin-top: 4px;">Typical applications</div>
+<div style="font-size: 16px; line-height: 1.6;">{{cur.use}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;"><a href="ChiTietSanPhamEN.dc.html" style="background: #C3E27D; color: #13201A; padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">View specifications</a><a href="LienHeEN.dc.html" style="border: 1.5px solid #C3E27D; color: #F7FAF8; padding: 12px 20px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Request a quote</a></div>
+</div>
+</div>
+</section>
+
+<section id="chi-thun" style="background: #EEF4F0;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 1 1 480px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">02 · Dakruthread</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 42px; line-height: 1.12;">Rubber thread</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #3A4A40;">Member unit Dakruthread makes rubber thread from Dakruco’s own latex for the textile, garment and packaging industries.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px;">
+<div style="flex: 1 1 200px; background: #F7FAF8; border-radius: 16px; padding: 20px;"><div style="font-weight: 700; font-size: 18px;">White thread</div><div style="font-size: 15px; color: #4A5A50; margin-top: 6px;">For light-coloured products</div></div>
+<div style="flex: 1 1 200px; background: #F7FAF8; border-radius: 16px; padding: 20px;"><div style="font-weight: 700; font-size: 18px;">Black thread</div><div style="font-size: 15px; color: #4A5A50; margin-top: 6px;">For dark-coloured products</div></div>
+</div>
+</div>
+<div style="flex: 1 1 420px; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3;"><img src="img/chi-thun.jpg" alt="White and black thread spools" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
+</div>
+</section>
+
+<section id="go" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 1 1 420px; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3;"><img src="img/go.jpg" alt="Rubberwood boards" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
+<div style="flex: 1 1 480px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">03 · Timber</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 42px; line-height: 1.12;">Rubberwood</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #3A4A40;">Wood from plantations at the end of their tapping cycle is made into furniture. The chain of custody is FSC CoC certified, meeting export markets' legal-origin requirements.</p>
+<a href="BenVungEN.dc.html" style="display: inline-block; margin-top: 22px; font-weight: 700; font-size: 16px; text-decoration: none;">View FSC certification →</a>
+</div>
+</section>
+
+<section id="nong-san" style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 1 1 480px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C3E27D;">04 · High-tech agriculture</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 42px; line-height: 1.12;">Cavendish bananas &amp; passion fruit</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #DCE4DD;">Orchards in Cu Bao, Buon Ho are cultivated, harvested, stored and packed to VietGAP and GlobalGAP, with registered growing-area and packing-house codes. Produce is sold in Vietnam, China, South Korea, Japan and Europe.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px;">
+<div style="flex: 1 1 220px; background: #0F5A3C; border-radius: 16px; padding: 20px;"><div style="font-weight: 700; font-size: 18px;">Cavendish bananas</div><div style="font-size: 15px; color: #C9D4CC; margin-top: 6px; line-height: 1.55;">PE-bagged in ventilated cartons: 9 kg, 13 kg, 18 kg.</div></div>
+<div style="flex: 1 1 220px; background: #0F5A3C; border-radius: 16px; padding: 20px;"><div style="font-weight: 700; font-size: 18px;">Passion fruit</div><div style="font-size: 15px; color: #C9D4CC; margin-top: 6px; line-height: 1.55;">Grown and packed within the high-tech project area.</div></div>
+</div>
+<a href="#" style="display: inline-block; margin-top: 22px; background: #C3E27D; color: #13201A; padding: 13px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Download Highland Produce brochure (PDF) ↓</a>
+</div>
+<div style="flex: 1 1 420px; border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1; max-height: 480px;"><img src="img/chanh-day.jpg" alt="Halved passion fruit" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 24px;">
+<div id="khach-san" style="flex: 1 1 460px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+<img src="img/khach-san.jpg" alt="Hotel at dusk" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;">
+<div style="padding: 30px 32px 34px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">05 · Services</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif', serif; font-size: 34px;">Hotels &amp; restaurants</h2>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Four-star hotels and restaurants in central Buon Ma Thuot for business travellers, conferences and Central Highlands tourism.</p>
+<a href="#" style="display: inline-block; margin-top: 18px; font-weight: 700; font-size: 16px; text-decoration: none;">Book at Dakruco Hotels →</a>
+</div>
+</div>
+<div id="dau-tu" style="flex: 1 1 460px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+<img src="img/vuon-cao-su.jpg" alt="Rubber plantation" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 65%; display: block;">
+<div style="padding: 30px 32px 34px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">06 · Expansion</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif', serif; font-size: 34px;">Investment &amp; expansion</h2>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3A4A40;">Dakmoruco marks 20 years of rubber in Mondulkiri, Cambodia; Dak Lao Ruco operates in Laos. Coffee intercropped with rubber in Ea Kpam, Cu M’gar is expected to yield from 2027.</p>
+<a href="ThanhVienEN.dc.html" style="display: inline-block; margin-top: 18px; font-weight: 700; font-size: 16px; text-decoration: none;">See member units →</a>
+</div>
+</div>
+</section>
+
+<section id="dich-vu" style="background: #EEF4F0;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 22px;">
+<div style="flex: 1 1 100%;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">07 · Support services</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif', serif; font-size: 40px; line-height: 1.15;">Technical advice &amp; credit</h2>
+</div>
+<div style="flex: 1 1 460px; background: #FFFFFF; border-radius: 22px; padding: 32px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #0B6B43;">DAKRUTECH · RUBBER TECHNICAL JSC</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.75; color: #3A4A40;">Technical advice on rubber planting, maintenance, tapping and processing; product quality testing; supply of agricultural inputs.</p>
+<a href="ThanhVienEN.dc.html" style="display: inline-block; margin-top: 16px; font-weight: 700; font-size: 16px; text-decoration: none;">About Dakrutech →</a>
+</div>
+<div style="flex: 1 1 460px; background: #0A3D2A; color: #F7FAF8; border-radius: 22px; padding: 32px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #C3E27D;">DAKRUFUND · PEOPLE’S CREDIT FUND</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.75; color: #DCE4DD;">Dak Lak Rubber People’s Credit Fund, founded by Dakruco to serve workers and rubber-growing communities.</p>
+<a href="ThanhVienEN.dc.html" style="display: inline-block; margin-top: 16px; font-weight: 700; font-size: 16px; color: #C3E27D; text-decoration: none;">About Dakrufund →</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 96px;">
+<div style="background: #0B6B43; color: #F7FAF8; border-radius: 24px; padding: 44px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+<div style="max-width: 640px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px; line-height: 1.2;">Need specifications or a quotation?</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #D7EADF;">Tell us the grade, volume and market; certification documents come with the quotation.</p>
+</div>
+<a href="LienHeEN.dc.html" style="background: #F7FAF8; color: #13201A; padding: 16px 28px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none;">Send request</a>
+</div>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+renderVals() {
+const grades = [
+{ code: 'SVR 3L', group: 'SVR BLOCK RUBBER', desc: 'From field latex; light colour, dirt ≤ 0.03%, odourless.', use: 'Footwear, bicycle tubes, adhesive tape, medical goods, gaskets, automotive parts.' },
+{ code: 'SVR 5', group: 'SVR BLOCK RUBBER', desc: 'High quality; dirt ≤ 0.05%, PRI ≥ 60.', use: 'Footwear, adhesive tape, medical goods, automotive rubber parts.' },
+{ code: 'SVR 10', group: 'SVR BLOCK RUBBER', desc: 'From cup lump and field coagulum; hard, dirt ≤ 0.08%.', use: 'Tyres (blended with RSS, CV50), footwear, adhesive tape, gaskets.' },
+{ code: 'SVR 10CV', group: 'SVR BLOCK RUBBER', desc: 'Viscosity-stabilised SVR 10, Mooney 60 (+7/−5).', use: 'Tyres, general-purpose (GP) compounds.' },
+{ code: 'SVR 20', group: 'SVR BLOCK RUBBER', desc: 'From cup lump and field coagulum; dirt ≤ 0.16%.', use: 'Tyres, high-volume production.' },
+{ code: 'SVR CV50', group: 'SVR BLOCK RUBBER', desc: 'Stable viscosity, Mooney 50 ± 5; soft with good tack.', use: 'Footwear, adhesive tape, medical goods, automotive parts.' },
+{ code: 'SVR CV60', group: 'SVR BLOCK RUBBER', desc: 'Stable viscosity, Mooney 60 ± 5; low mixing energy.', use: 'Elastic bands, adhesives, tyre sidewalls, table-tennis bat rubbers.' },
+{ code: 'SVR L', group: 'SVR BLOCK RUBBER', desc: 'Very light colour; dirt ≤ 0.02%, ash ≤ 0.40%.', use: 'Light-coloured, medical and consumer goods.' }
+];
+const lat = [
+{ code: 'Latex HA', group: 'CENTRIFUGED LATEX', desc: 'High-ammonia concentrated latex (NH₃ ≥ 0.60%), DRC ≥ 60%.', use: 'Mattresses, medical and technical gloves, adhesives, balloons.' },
+{ code: 'Latex LA', group: 'CENTRIFUGED LATEX', desc: 'Low-ammonia concentrated latex (NH₃ ≤ 0.29%), DRC ≥ 60%.', use: 'Mattresses, gloves, adhesives, low-odour products.' }
+];
+const all = grades.concat(lat);
+const picked = (this.state && this.state.picked != null) ? this.state.picked : 6;
+const base = 'padding: 10px 16px; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 44px; ';
+const mk = (g, i) => ({ ...g, pick: () => this.setState({ picked: i }), style: base + (i === picked ? 'background: #0B6B43; color: #F7FAF8; border: 2px solid #0B6B43;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') });
+return { block: grades.map((g, i) => mk(g, i)), latex: lat.map((g, i) => mk(g, i + grades.length)), cur: all[picked] };
+}
+}
+</script>
+</body>
+</html>

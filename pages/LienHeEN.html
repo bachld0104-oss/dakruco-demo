@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Contact</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}input,select,textarea{box-sizing:border-box}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="lienhe" lang="en" self="LienHe" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 120px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChuEN.dc.html" style="color: #B9C7BC; text-decoration: none;">Home</a> / Contact</nav>
+<h1 style="margin: 20px 0 0; font-family: 'Noto Serif', serif; font-size: 60px; line-height: 1.08; font-weight: 800;">Partner with us</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 620px;">Quotations for rubber, produce or timber, hotel bookings or investor questions: leave your details and Dakruco will get back to you.</p>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: -80px auto 0; padding: 0 32px 72px; position: relative; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+<div style="flex: 2 1 340px; background: #FFFFFF; border-radius: 24px; box-shadow: 0 20px 50px rgba(5,36,23,0.12); padding: 40px;">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 40px 0; align-items: flex-start;">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F5A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px;">We have received your request</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40; max-width: 520px;">The responsible team will reply by email as soon as possible. Thank you for your interest in Dakruco.</p>
+<button type="button" onClick="{{reset}}" style="margin-top: 8px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">Send another request</button>
+</div>
+</sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">Send request</h2>
+<form style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 18px;">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-ten" style="font-size: 14px; font-weight: 600;">Full name</label><input id="lh-ten" type="text" placeholder="Jane Smith" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-cty" style="font-size: 14px; font-weight: 600;">Company</label><input id="lh-cty" type="text" placeholder="Company name" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-email" style="font-size: 14px; font-weight: 600;">Email</label><input id="lh-email" type="email" placeholder="ten@congty.com" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-sdt" style="font-size: 14px; font-weight: 600;">Phone</label><input id="lh-sdt" type="tel" placeholder="0900 000 000" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nhucau" style="font-size: 14px; font-weight: 600;">Enquiry type</label>
+<select id="lh-nhucau" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A;">
+<option>Quotation: SVR block rubber</option><option>Quotation: centrifuged latex HA / LA</option><option>Rubber thread</option><option>Rubberwood</option><option>Cavendish bananas, passion fruit</option><option>Hotel rooms and conferences</option><option>Investor relations</option><option>Other</option>
+</select></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nd" style="font-size: 14px; font-weight: 600;">Message</label><textarea id="lh-nd" rows="5" placeholder="Grade, volume, delivery market…" style="border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 14px 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; resize: vertical;"></textarea></div>
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<span style="font-size: 14px; color: #6A766D;">Your details are used only to respond to your request.</span>
+<button type="button" onClick="{{send}}" style="min-height: 52px; padding: 0 30px; border: none; border-radius: 6px; background: #0B6B43; color: #F7FAF8; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">Send request</button>
+</div>
+</form>
+</sc-if>
+</div>
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px;">
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 20px 50px rgba(5,36,23,0.08); padding: 32px; display: flex; flex-direction: column; gap: 18px;">
+<div><div style="font-size: 13px; font-weight: 700; color: #6A766D; letter-spacing: 0.06em;">HEAD OFFICE</div><div style="font-size: 17px; line-height: 1.6; margin-top: 6px;">30 Nguyen Chi Thanh, Tan An Ward,<br>Buon Ma Thuot, Dak Lak, Vietnam</div></div>
+<div><div style="font-size: 13px; font-weight: 700; color: #6A766D; letter-spacing: 0.06em;">PHONE</div><div style="font-size: 17px; margin-top: 6px;">+84 262 3865 015</div></div>
+<div><div style="font-size: 13px; font-weight: 700; color: #6A766D; letter-spacing: 0.06em;">FAX</div><div style="font-size: 17px; margin-top: 6px;">+84 262 3865 041</div></div>
+<div><div style="font-size: 13px; font-weight: 700; color: #6A766D; letter-spacing: 0.06em;">EMAIL</div><div style="font-size: 17px; margin-top: 6px;">caosu@dakruco.com</div></div>
+</div>
+<div style="background: #0A3D2A; color: #F7FAF8; border-radius: 24px; padding: 28px 32px;">
+<div style="font-size: 17px; font-weight: 700;">Hotels &amp; bookings</div>
+<div style="font-size: 15px; color: #C9D4CC; margin-top: 6px; line-height: 1.6;">Book directly at dakrucohotels.com</div>
+</div>
+</aside>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
+<div style="border-radius: 24px; overflow: hidden; background: #EEF4F0;">
+<svg viewBox="0 0 1200 380" style="width: 100%; height: auto; display: block;" role="img" aria-label="Map of Dakruco head office at 30 Nguyen Chi Thanh, Buon Ma Thuot">
+<rect width="1200" height="380" fill="#EEF4F0"/>
+<g fill="#E4D6BE"><rect x="40" y="30" width="260" height="120" rx="10"/><rect x="40" y="200" width="260" height="150" rx="10"/><rect x="360" y="30" width="300" height="120" rx="10"/><rect x="360" y="200" width="200" height="150" rx="10"/><rect x="720" y="30" width="200" height="120" rx="10"/><rect x="980" y="30" width="190" height="320" rx="10"/><rect x="620" y="200" width="300" height="150" rx="10"/></g>
+<rect x="760" y="230" width="120" height="90" rx="10" fill="#C8D8C2"/>
+<g stroke="#F7FAF8" stroke-width="22" fill="none"><path d="M0 175 H1200"/><path d="M330 0 V380"/><path d="M590 175 V380"/><path d="M950 0 V380"/><path d="M690 0 V175"/></g>
+<g font-family="Be Vietnam Pro, sans-serif" font-size="15" font-weight="600" fill="#6A766D"><text x="40" y="168">Nguyen Chi Thanh</text><text x="340" y="370" transform="rotate(-90 340 370)">To city centre</text></g>
+<path d="M650 150 C650 150 628 122 628 106 a22 22 0 0 1 44 0 C672 122 650 150 650 150Z" fill="#0B6B43"/><circle cx="650" cy="106" r="8" fill="#F7FAF8"/>
+<rect x="680" y="84" width="250" height="52" rx="12" fill="#0A3D2A"/>
+<text x="698" y="108" font-family="Be Vietnam Pro, sans-serif" font-size="16" font-weight="700" fill="#F7FAF8">Dakruco head office</text>
+<text x="698" y="127" font-family="Be Vietnam Pro, sans-serif" font-size="13" fill="#C9D4CC">30 Nguyen Chi Thanh</text>
+</svg>
+</div>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const sent = !!(this.state && this.state.sent);
+return { sent, notSent: !sent, send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) };
+}
+}
+</script>
+</body>
+</html>

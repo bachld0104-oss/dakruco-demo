@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Member units</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="gioithieu" lang="en" self="ThanhVien" hint-size="100%,124px"></dc-import>
+
+<section style="position: relative; color: #F7FAF8; overflow: hidden;">
+<img src="img/vuon-cao-su.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,42,29,0.94) 0%, rgba(8,42,29,0.82) 50%, rgba(8,42,29,0.45) 100%);"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px 32px 60px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChuEN.dc.html" style="color: #B9C7BC; text-decoration: none;">Home</a> / <a href="GioiThieuEN.dc.html" style="color: #B9C7BC; text-decoration: none;">About us</a> / Member units</nav>
+<h1 style="margin: 18px 0 0; font-family: 'Noto Serif', serif; font-size: 56px; line-height: 1.1; font-weight: 800; max-width: 960px;">16 units, one rubber ecosystem</h1>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 640px;">Joint stock companies, tapping and processing branches, services and high-tech agriculture in Dak Lak, Laos and Cambodia.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px;">
+<sc-for list="{{counts}}" as="c" hint-placeholder-count="5">
+<div style="flex: 0 1 190px; background: rgba(247,250,248,0.1); border: 1px solid rgba(247,250,248,0.22); border-radius: 14px; padding: 16px 20px;"><div style="font-family: 'Noto Serif', serif; font-size: 34px; font-weight: 800; color: #C3E27D;">{{c.n}}</div><div style="font-size: 14px; color: #DCE4DD; margin-top: 2px;">{{c.label}}</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 72px;">
+<div role="tablist" aria-label="Unit groups" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #DCE7E0;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px;">
+<sc-for list="{{units}}" as="u" hint-placeholder-count="6">
+<article style="flex: 1 1 340px; max-width: 376px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
+<div style="{{u.band}}">
+<span aria-hidden="true" style="{{u.mono}}">{{u.abbr}}</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; max-width: 170px; line-height: 1.4;">{{u.groupLabel}}</span>
+</div>
+<div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 24px; font-weight: 800; color: #0A3D2A;">{{u.name}}</h2>
+<div style="font-size: 14px; font-weight: 600; color: #3A4A40;">{{u.full}}</div>
+<p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: #4A5A50;">{{u.desc}}</p>
+<div style="margin-top: auto; padding-top: 12px; font-size: 14px; color: #0B6B43; font-weight: 600;">⌖ {{u.place}}</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #EEF4F0;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Value-chain support services</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif', serif; font-size: 40px; line-height: 1.15; max-width: 960px;">Technical and financial support for rubber growers</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 32px;">
+<div style="flex: 1 1 460px; background: #FFFFFF; border-radius: 22px; padding: 32px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #0B6B43;">DAKRUTECH</div>
+<h3 style="margin: 10px 0 0; font-family: 'Noto Serif', serif; font-size: 28px;">Scientific and technical advice</h3>
+<ul style="margin: 16px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.8; color: #3A4A40;">
+<li>Advice on rubber planting, maintenance, tapping and processing</li>
+<li>Product quality testing and evaluation</li>
+<li>Supply of inputs, fertiliser and seedlings</li>
+</ul>
+<a href="LienHeEN.dc.html" style="display: inline-block; margin-top: 18px; font-weight: 700; font-size: 16px; text-decoration: none;">Book a consultation →</a>
+</div>
+<div style="flex: 1 1 460px; background: #0A3D2A; color: #F7FAF8; border-radius: 22px; padding: 32px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #C3E27D;">DAKRUFUND</div>
+<h3 style="margin: 10px 0 0; font-family: 'Noto Serif', serif; font-size: 28px;">Dak Lak Rubber People’s Credit Fund</h3>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.75; color: #DCE4DD;">Founded by Dakruco to serve staff, workers and rubber-growing communities: savings deposits and loans for production and consumption, with simple procedures.</p>
+<a href="LienHeEN.dc.html" style="display: inline-block; margin-top: 18px; font-weight: 700; font-size: 16px; color: #C3E27D; text-decoration: none;">Contact the credit fund →</a>
+</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+const groups = { cp: 'Joint stock companies', nn: 'Overseas units', kt: 'Tapping & processing', dv: 'Services', cnc: 'High-tech agriculture' };
+const tone = {
+cp: ['#0A3D2A', '#F7FAF8', '#C3E27D'],
+nn: ['#2B3990', '#F4F5FB', '#C9D0F2'],
+kt: ['#0B6B43', '#F7FAF8', '#DDF0A8'],
+dv: ['#7A4B1E', '#FFF7EE', '#F3D3AC'],
+cnc: ['#C3E27D', '#13201A', '#0A3D2A']
+};
+const all = [
+{ g: 'cp', abbr: 'DW', name: 'Dakruwood', full: 'Dak Lak Rubberwood Processing JSC', desc: 'Processes wood from end-of-cycle rubber plantations.', place: "Ea D’rong, Cu M’gar, Dak Lak" },
+{ g: 'cp', abbr: 'DT', name: 'Dakrutech', full: 'Rubber Technical JSC', desc: 'Advice on planting, maintenance, tapping and processing; quality testing; supply of inputs.', place: 'Buon Ma Thuot, Dak Lak' },
+{ g: 'cp', abbr: 'DN', name: 'Daknoruco', full: 'Daknoruco Rubber JSC', desc: 'Plants, maintains and taps rubber plantations.', place: 'Dak Lao, Dak Mil' },
+{ g: 'cp', abbr: 'DRI', name: 'DRI', full: 'Dak Lak Rubber Investment JSC', desc: 'Invests in rubber growing areas and processing.', place: 'Buon Ma Thuot, Dak Lak' },
+{ g: 'nn', abbr: 'LA', name: 'Dak Lao Ruco', full: 'Dakruco’s rubber plantation unit in Laos', desc: 'Plants, taps, processes and exports natural rubber.', place: 'Pakse, Champasak, Laos' },
+{ g: 'nn', abbr: 'KH', name: 'Dakmoruco', full: 'Dak Lak – Mondulkiri Rubber Development Co., Ltd.', desc: 'Celebrated 20 years of rubber in Cambodia in December 2026.', place: 'Mondulkiri, Cambodia' },
+{ g: 'kt', abbr: '19/8', name: '19/8 Plantation', full: '19/8 Rubber Plantation branch', desc: 'Rubber plantation with migratory bird mapping and an FSC conservation plan.', place: "Ea B’hok, Cu Kuin, Dak Lak" },
+{ g: 'kt', abbr: 'CK', name: 'Cu Kpo Plantation', full: 'Cu Kpo Rubber Plantation branch', desc: 'Plants, maintains and taps rubber.', place: 'Krong Buk, Dak Lak' },
+{ g: 'kt', abbr: 'CM', name: "Cu M’gar Plantation", full: "Cu M’gar Rubber Plantation branch", desc: 'Rubber intercropped with TRS1 coffee, expected to yield from 2027.', place: "Ea Kpam, Cu M’gar, Dak Lak" },
+{ g: 'kt', abbr: 'CD', name: 'Cuor Dang Plantation', full: 'Cuor Dang Rubber Plantation branch', desc: 'Plants, maintains and taps rubber.', place: "Cu M’gar, Dak Lak" },
+{ g: 'kt', abbr: 'PX', name: 'Phu Xuan Plantation', full: 'Phu Xuan Rubber Plantation branch', desc: 'Plantation along National Highway 14; migratory bird monitoring area.', place: "NH14, Cu M’gar, Dak Lak" },
+{ g: 'kt', abbr: 'NM', name: 'Latex processing factory', full: 'Latex Processing Factory branch', desc: 'Produces SVR block rubber and concentrated latex for export.', place: "Ea D’rong, Cu M’gar, Dak Lak" },
+{ g: 'kt', abbr: 'CT', name: 'Dakruthread', full: 'Rubber Thread Factory branch', desc: 'Makes white and black rubber thread for textiles and packaging.', place: 'Hoa Phu Industrial Park, Buon Ma Thuot' },
+{ g: 'dv', abbr: 'KS', name: 'Dakruco Hotels', full: 'Dakruco hotel branch', desc: 'Hotel, restaurants and conference venue in central Buon Ma Thuot.', place: '30 Nguyen Chi Thanh, Buon Ma Thuot' },
+{ g: 'dv', abbr: 'QTD', name: 'Dakrufund', full: 'Dak Lak Rubber People’s Credit Fund', desc: 'Cooperative unit founded by Dakruco; takes deposits and lends to workers and rubber-growing communities.', place: 'Buon Ma Thuot, Dak Lak' },
+{ g: 'cnc', abbr: 'CB', name: 'Cu Bao Plantation', full: 'High-Tech Agriculture branch', desc: 'Cavendish bananas, passion fruit, durian and coffee to VietGAP and GlobalGAP.', place: 'Cu Bao, Buon Ho, Dak Lak' }
+];
+const tabs = [['All', null], [groups.cp, 'cp'], [groups.nn, 'nn'], [groups.kt, 'kt'], [groups.dv, 'dv'], [groups.cnc, 'cnc']];
+const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
+const base = 'padding: 9px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
+const n = k => String(all.filter(u => u.g === k).length);
+return {
+counts: [{ n: n('cp'), label: 'Joint stock companies' }, { n: n('nn'), label: 'Overseas units' }, { n: n('kt'), label: 'Tapping & processing' }, { n: n('dv'), label: 'Services' }, { n: n('cnc'), label: 'High-tech' }],
+tabs: tabs.map(([label], i) => ({ label, pick: () => this.setState({ tab: i }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #FFFFFF; color: #13201A; border: 2px solid #DCE7E0;') })),
+units: (tabs[sel][1] ? all.filter(u => u.g === tabs[sel][1]) : all).map(u => { const [bg, fg, ac] = tone[u.g]; return { ...u, groupLabel: groups[u.g],
+band: 'height: 112px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: ' + bg + '; color: ' + fg + ';',
+mono: 'display: inline-flex; align-items: center; justify-content: center; min-width: 72px; height: 72px; padding: 0 12px; border-radius: 50%; border: 2px solid ' + ac + '; color: ' + ac + "; font-family: 'Noto Serif', serif; font-size: " + (u.abbr.length > 2 ? '22px' : '28px') + '; font-weight: 800;' }; })
+};
+}
+}
+</script>
+</body>
+</html>

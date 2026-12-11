@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Home</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="home" lang="en" self="TrangChu" hint-size="100%,124px"></dc-import>
+
+<section style="position: relative; min-height: 700px; display: flex; align-items: center; overflow: hidden; background: #0A3D2A;">
+<img src="img/vuon-cao-su.jpg" alt="Red dirt road through a rubber plantation" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,36,23,0.92) 0%, rgba(5,36,23,0.7) 42%, rgba(5,36,23,0.05) 75%);"></div>
+<div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; padding: 80px 32px 140px; box-sizing: border-box; color: #F7FAF8;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C3E27D;">Dak Lak Rubber · since 1993</p>
+<h1 style="margin: 18px 0 0; font-family: 'Noto Serif', serif; font-size: 68px; line-height: 1.05; font-weight: 800; max-width: 680px;">From a drop of latex to a green ecosystem</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.65; max-width: 560px; color: #DCE4DD;">Growing, processing and exporting natural rubber on the red basalt soil of Vietnam’s Central Highlands, alongside high-tech produce, timber, hospitality and plantations in Laos and Cambodia.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px;">
+<a href="SanPhamEN.dc.html" style="background: #C3E27D; color: #13201A; padding: 16px 28px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none;">Explore our business</a>
+<a href="BenVungEN.dc.html" style="border: 1.5px solid #F7FAF8; color: #F7FAF8; padding: 15px 26px; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none;">EUDR &amp; FSC dossier</a>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1240px; margin: -84px auto 0; padding: 0 32px; position: relative;">
+<div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 20px 50px rgba(5,36,23,0.12); padding: 36px 40px; display: flex; flex-wrap: wrap; gap: 28px;">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px;">
+<div style="font-family: 'Noto Serif', serif; font-size: 40px; font-weight: 800; color: #0A3D2A;">{{s.value}}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #4A5A50;">{{s.label}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 104px 32px 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 1 1 420px; border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1; max-height: 520px;">
+<img src="img/mu-cao-su.jpg" alt="Rubber tapping, latex dripping into a cup" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+</div>
+<div style="flex: 1 1 460px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">About Dakruco</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 46px; line-height: 1.12;">Over 40 years rooted in the Central Highlands</h2>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 1.7; color: #4A5A50;">Founded as the Dak Lak Rubber Enterprises Union in 1984, Dakruco has grown into one of the province’s largest producers and the first company in Dak Lak certified to ISO 9001 and ISO 14001.</p>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #4A5A50;">Vision 2050: to become a leading multi-sector producer in Asia.</p>
+<a href="GioiThieuEN.dc.html" style="display: inline-block; margin-top: 28px; background: #0A3D2A; color: #F7FAF8; padding: 15px 26px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none;">Our story</a>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;">
+<div>
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Business lines</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 46px; line-height: 1.12; max-width: 780px;">One rubber tree, six lines of value</h2>
+</div>
+<a href="SanPhamEN.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none;">See all products →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px;">
+<sc-for list="{{sectors}}" as="c" hint-placeholder-count="6">
+<a href="SanPhamEN.dc.html" style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
+<img src="{{c.img}}" alt="{{c.alt}}" style="{{c.imgStyle}}">
+<div style="padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">{{c.num}}</div>
+<div style="font-size: 22px; font-weight: 700; line-height: 1.3;">{{c.title}}</div>
+<div style="font-size: 15px; line-height: 1.6; color: #4A5A50;">{{c.desc}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden; background: #0A3D2A;">
+<img src="img/rung.jpg" alt="Aerial view of tropical forest" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 32px 220px;">
+<div style="max-width: 620px; background: #F7FAF8; border-radius: 24px; padding: 44px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0B6B43;">Sustainability</p>
+<h2 style="margin: 14px 0 0; font-family: 'Noto Serif', serif; font-size: 40px; line-height: 1.15;">Transparent origin, ready for EUDR</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #4A5A50;">FSC certification, high conservation value assessments, biodiversity monitoring on our plantations and a public EUDR due diligence statement in Vietnamese and English.</p>
+<a href="BenVungEN.dc.html" style="display: inline-block; margin-top: 26px; background: #0A3D2A; color: #F7FAF8; padding: 15px 26px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none;">View sustainability dossier</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px;">
+<div style="flex: 1 1 460px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px;">Latest news</h2>
+<a href="TinTucEN.dc.html" style="font-weight: 700; font-size: 15px; text-decoration: none;">All news →</a>
+</div>
+<div style="margin-top: 20px; display: flex; flex-direction: column; border-top: 1px solid #DCE7E0;">
+<sc-for list="{{news}}" as="n" hint-placeholder-count="3">
+<a href="TinTucEN.dc.html" style="padding: 20px 0; border-bottom: 1px solid #DCE7E0; display: flex; flex-direction: column; gap: 6px; color: #13201A; text-decoration: none;">
+<span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{n.cat}} · {{n.date}}</span>
+<span style="font-size: 18px; font-weight: 600; line-height: 1.45;">{{n.title}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 460px; background: #0A3D2A; color: #F7FAF8; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C3E27D;">Investor relations</p>
+<div style="font-family: 'Noto Serif', serif; font-size: 34px; font-weight: 800;">DRG · UPCoM</div>
+<div style="font-size: 16px; line-height: 1.6; color: #C9D4CC;">Trading since 11/12/2019 · Charter capital VND 1,558 billion</div>
+<div style="display: flex; flex-direction: column; margin-top: 8px; border-top: 1px solid #1E6A4A;">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+<a href="CoDongEN.dc.html" style="padding: 16px 0; border-bottom: 1px solid #1E6A4A; display: flex; justify-content: space-between; gap: 16px; color: #F7FAF8; text-decoration: none;">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.45;">{{d.title}}</span>
+<span style="font-size: 14px; color: #B9C7BC; white-space: nowrap;">{{d.date}}</span>
+</a>
+</sc-for>
+</div>
+<a href="CoDongEN.dc.html" style="margin-top: 8px; color: #C3E27D; font-weight: 700; font-size: 16px; text-decoration: none;">Information for investors →</a>
+</div>
+</section>
+
+<section style="background: #0B6B43; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;">
+<div style="max-width: 680px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 40px; line-height: 1.15;">Sourcing traceable natural rubber?</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: #D7EADF;">Tell us the grade, volume and destination market; Dakruco will reply with a quotation and certification documents.</p>
+</div>
+<a href="LienHeEN.dc.html" style="background: #F7FAF8; color: #13201A; padding: 16px 28px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none;">Request a quotation</a>
+</div>
+</section>
+
+<dc-import name="Footer" lang="en" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+const img = 'width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; ';
+return {
+stats: [
+{ value: '13,000+ ha', label: 'of rubber under management, over 7,000 ha being tapped' },
+{ value: '2,400+', label: 'employees in stable jobs' },
+{ value: 'VND 1,558 bn', label: 'charter capital' },
+{ value: '3 countries', label: 'Vietnam, Laos, Cambodia' }
+],
+sectors: [
+{ num: '01', title: 'Natural rubber', desc: 'SVR 3L, 5, 10, 20, CV50, CV60, L and centrifuged latex HA, LA.', img: 'img/mu-cao-su.jpg', alt: 'Illustration: rubber tapping', imgStyle: img },
+{ num: '02', title: 'Rubber thread', desc: 'White and black rubber thread from member unit Dakruthread.', img: 'img/chi-thun.jpg', alt: 'Illustration: thread spools', imgStyle: img },
+{ num: '03', title: 'Rubberwood', desc: 'Furniture from end-of-cycle plantation wood, FSC CoC certified.', img: 'img/go.jpg', alt: 'Illustration: rubberwood boards', imgStyle: img },
+{ num: '04', title: 'High-tech produce', desc: 'Cavendish bananas and passion fruit to VietGAP and GlobalGAP.', img: 'img/chuoi.jpg', alt: 'Illustration: bananas and passion fruit', imgStyle: img },
+{ num: '05', title: 'Hotels & restaurants', desc: 'Four-star hotels and restaurants in Buon Ma Thuot.', img: 'img/khach-san.jpg', alt: 'Illustration: hotel at dusk', imgStyle: img },
+{ num: '06', title: 'Investment & expansion', desc: 'Dakmoruco in Cambodia, Dak Lao Ruco in Laos, intercropped coffee.', img: 'img/vuon-cao-su.jpg', alt: 'Illustration: rubber plantation', imgStyle: img + 'object-position: 50% 70%;' }
+],
+news: [
+{ cat: 'Events', date: '04/12/2026', title: 'Dakmoruco marks 20 years of growth in Mondulkiri' },
+{ cat: 'Invitation to bid', date: '12/2026', title: 'Purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation (round 2)' },
+{ cat: 'Request for quotation', date: '12/2026', title: 'Plantation maintenance supplies for 2027' }
+],
+docs: [
+{ title: 'Notice of record date for exercising rights', date: '07/12/2026' },
+{ title: '26th Board resolution of 2026', date: '02/12/2026' },
+{ title: 'Consolidated financial statements Q3/2026', date: '28/10/2026' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

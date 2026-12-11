@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Quan hệ cổ đông</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="codong" lang="vi" self="CoDong" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end;">
+<div style="flex: 2 1 520px;">
+<nav aria-label="Đường dẫn" style="font-size: 14px; color: #B9C7BC;"><a href="TrangChu.dc.html" style="color: #B9C7BC; text-decoration: none;">Trang chủ</a> / Quan hệ cổ đông</nav>
+<h1 style="margin: 20px 0 0; font-family: 'Noto Serif', serif; font-size: 60px; line-height: 1.08; font-weight: 800;">Quan hệ cổ đông</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.7; color: #DCE4DD; max-width: 600px;">Thông tin công bố, báo cáo tài chính và tài liệu đại hội của Công ty Cổ phần Cao su Đắk Lắk, cập nhật ngay khi phát hành.</p>
+</div>
+<div style="flex: 1 1 300px; background: #0F5A3C; border-radius: 22px; padding: 28px 30px;">
+<div style="font-size: 14px; font-weight: 700; color: #C3E27D; letter-spacing: 0.1em;">MÃ CHỨNG KHOÁN</div>
+<div style="font-family: 'Noto Serif', serif; font-size: 56px; font-weight: 800; line-height: 1.1;">DRG</div>
+<div style="font-size: 16px; color: #C9D4CC;">Sàn UPCoM · giao dịch từ 11/12/2019</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px;">
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="6">
+<div style="flex: 1 1 300px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 18px; padding: 22px 24px;">
+<div style="font-size: 13px; font-weight: 700; color: #6A766D; letter-spacing: 0.06em;">{{f.k}}</div>
+<div style="font-size: 21px; font-weight: 700; margin-top: 8px;">{{f.v}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 32px;">
+<div style="flex: 2 1 640px;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 36px;">Thông tin công bố</h2>
+<div role="tablist" aria-label="Loại tài liệu" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+<div style="margin-top: 24px; display: flex; flex-direction: column; border-top: 1px solid #DCE7E0;">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="8">
+<a href="#" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<span style="flex: 0 0 104px; font-size: 14px; font-weight: 600; color: #6A766D;">{{d.date}}</span>
+<span style="flex: 1 1 360px; font-size: 16px; font-weight: 600; line-height: 1.5;">{{d.title}}</span>
+<span style="background: #EEF4F0; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: #064E32;">{{d.cat}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #0B6B43;">PDF ↓</span>
+</a>
+</sc-for>
+</div>
+</div>
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px;">
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 22px; overflow: hidden;">
+<div style="padding: 22px 26px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid #E6EEE9;">
+<div><div style="font-family: 'Noto Serif', serif; font-size: 28px; font-weight: 800; color: #0A3D2A;">DRG</div><div style="font-size: 13px; color: #6A766D; margin-top: 2px;">Cổ phiếu · sàn UPCoM</div></div>
+<span style="background: #EEF4F0; color: #064E32; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;">Trực tuyến</span>
+</div>
+<div style="margin: 18px 26px; height: 150px; border: 1.5px dashed #C3D3CA; border-radius: 12px; background: repeating-linear-gradient(135deg, #F7FAF8 0 10px, #EEF4F0 10px 20px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: 14px; line-height: 1.55; color: #4A5A50;">Bảng giá và biểu đồ DRG<br>nhúng từ FPTS EzIR khi triển khai</div>
+<div style="padding: 0 26px 22px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 700;"><a href="#" style="text-decoration: none;">Lịch sử giá →</a><a href="#" style="text-decoration: none;">Cổ đông lớn →</a></div>
+</div>
+<div style="background: #0A3D2A; color: #F7FAF8; border-radius: 22px; padding: 30px;">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">Quản trị công ty</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #C9D4CC;">Hội đồng quản trị nhiệm kỳ II (2023–2028) gồm 7 thành viên; Ban kiểm soát 3 thành viên. Đại hội đồng cổ đông bất thường ngày 24/09/2026 bầu ông Lê Danh Thắng làm Chủ tịch Hội đồng quản trị.</p>
+</div>
+<div style="background: #EEF4F0; border-radius: 22px; padding: 30px;">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">Lịch sự kiện</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #3A4A40;">Lấy ý kiến cổ đông bằng văn bản: xem thông báo ngày đăng ký cuối cùng phát hành 02/12/2026.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 22px; padding: 30px;">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700;">Liên hệ nhà đầu tư</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.75; color: #3A4A40;">caosu@dakruco.com<br>0262 3865 015</p>
+<a href="LienHe.dc.html" style="display: inline-block; margin-top: 14px; font-weight: 700; font-size: 15px; text-decoration: none;">Gửi câu hỏi →</a>
+</div>
+</aside>
+</section>
+
+<dc-import name="Footer" lang="vi" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const all = [
+{ date: '07/12/2026', cat: 'Thông báo', title: 'Thông báo về ngày đăng ký cuối cùng để thực hiện quyền cho người sở hữu chứng khoán' },
+{ date: '02/12/2026', cat: 'Thông báo', title: 'Thông báo về ngày đăng ký cuối cùng để thực hiện quyền lấy ý kiến cổ đông bằng văn bản' },
+{ date: '02/12/2026', cat: 'Nghị quyết', title: 'Nghị quyết Hội đồng quản trị lần thứ 26 năm 2026, nhiệm kỳ II (2023–2028)' },
+{ date: '30/10/2026', cat: 'Nghị quyết', title: 'Nghị quyết Hội đồng quản trị lần thứ 25 năm 2026, nhiệm kỳ II (2023–2028)' },
+{ date: '30/10/2026', cat: 'Nghị quyết', title: 'Quyết định ban hành Quy chế kiểm toán nội bộ' },
+{ date: '28/10/2026', cat: 'Tài chính', title: 'Báo cáo tài chính hợp nhất quý III/2026' },
+{ date: '28/10/2026', cat: 'Tài chính', title: 'Báo cáo tài chính riêng quý III/2026' },
+{ date: '21/10/2026', cat: 'Thông báo', title: 'Thông báo thay đổi giấy chứng nhận đăng ký doanh nghiệp' },
+{ date: '30/01/2020', cat: 'Lưu trữ 2018–2019', title: 'Báo cáo quyết toán tài chính hợp nhất quý IV năm 2019' },
+{ date: '10/07/2019', cat: 'Lưu trữ 2018–2019', title: 'Thông báo số 15/CT-HĐQT về việc công bố thông tin ký hợp đồng kiểm toán báo cáo tài chính năm 2019' },
+{ date: '01/07/2019', cat: 'Lưu trữ 2018–2019', title: 'Thông báo chốt danh sách cổ đông đăng ký chứng khoán tại Trung tâm Lưu ký Chứng khoán Việt Nam' },
+{ date: '07/05/2019', cat: 'Lưu trữ 2018–2019', title: 'Biên bản họp và Nghị quyết Đại hội đồng cổ đông thường niên năm 2019' },
+{ date: '16/04/2019', cat: 'Lưu trữ 2018–2019', title: 'Tài liệu Đại hội đồng cổ đông thường niên năm 2019' }
+];
+const cats = [['Mới nhất', 'new'], ['Tài chính', 'Tài chính'], ['Nghị quyết', 'Nghị quyết'], ['Thông báo', 'Thông báo'], ['Lưu trữ 2018–2019', 'Lưu trữ 2018–2019']];
+const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
+const base = 'padding: 9px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
+return {
+facts: [
+{ k: 'Vốn điều lệ', v: '1.558 tỷ đồng' },
+{ k: 'Mệnh giá', v: '10.000 đồng' },
+{ k: 'Giá chào sàn', v: '12.700 đồng' },
+{ k: 'Cổ phần hóa', v: '01/10/2018' },
+{ k: 'Mã số thuế', v: '6000175829' },
+{ k: 'Lĩnh vực', v: 'Trồng · sơ chế · xuất khẩu' }
+],
+tabs: cats.map(([label], i) => ({ label, pick: () => this.setState({ tab: i }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') })),
+docs: cats[sel][1] === 'new' ? all.filter(d => d.cat !== 'Lưu trữ 2018–2019') : all.filter(d => d.cat === cats[sel][1])
+};
+}
+}
+</script>
+</body>
+</html>

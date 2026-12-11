@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Tìm kiếm</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#F7FAF8}a{color:#0B6B43}a:hover{color:#064E32}input:focus{outline:3px solid #C3E27D;outline-offset:2px}</style>
+</helmet>
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #13201A; background: #F7FAF8; width: 100%;">
+<dc-import name="Header" active="none" lang="vi" self="TimKiem" hint-size="100%,124px"></dc-import>
+
+<section style="background: #0A3D2A; color: #F7FAF8;">
+<div style="max-width: 960px; margin: 0 auto; padding: 56px 32px 52px;">
+<h1 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 46px; font-weight: 800;">Tìm trên website Dakruco</h1>
+<label for="q" style="display: block; margin-top: 22px; font-size: 15px; color: #DCE4DD;">Nhập sản phẩm, đơn vị, tài liệu hoặc tin tức</label>
+<input id="q" type="search" value="{{q}}" onInput="{{setQ}}" placeholder="Ví dụ: SVR 3L, FSC, báo cáo tài chính, Cư Bao" autocomplete="off" style="margin-top: 10px; width: 100%; min-height: 60px; border: none; border-radius: 8px; padding: 0 22px; font-family: inherit; font-size: 19px; color: #13201A; background: #FFFFFF;">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center;">
+<span style="font-size: 14px; color: #B9C7BC;">Gợi ý:</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{c.pick}}" style="background: rgba(247,250,248,0.1); color: #F7FAF8; border: 1px solid rgba(247,250,248,0.3); border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 36px;">{{c.label}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 960px; margin: 0 auto; padding: 36px 32px 96px; min-height: 520px;">
+<p style="margin: 0; font-size: 15px; color: #4A5A50;">{{summary}}</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column; border-top: 1px solid #DCE7E0;">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="6">
+<a href="{{r.href}}" style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<span style="flex: 0 0 140px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0B6B43;">{{r.type}}</span>
+<span style="flex: 1 1 520px;"><span style="display: block; font-size: 18px; font-weight: 700;">{{r.title}}</span><span style="display: block; font-size: 15px; color: #4A5A50; margin-top: 4px; line-height: 1.55;">{{r.sub}}</span></span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; background: #EEF4F0; border-radius: 16px; padding: 24px;"><div style="font-weight: 700; font-size: 17px;">Không tìm thấy kết quả phù hợp</div><div style="font-size: 15px; color: #4A5A50; margin-top: 6px;">Thử từ khóa ngắn hơn, hoặc <a href="LienHe.dc.html">gửi câu hỏi cho chúng tôi</a>.</div></div>
+</sc-if>
+</section>
+
+<dc-import name="Footer" lang="vi" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const idx = [
+['Trang', 'Giới thiệu Dakruco', 'Lịch sử, tầm nhìn, sứ mệnh, chứng nhận', 'GioiThieu.dc.html'],
+['Trang', 'Đơn vị thành viên', '16 công ty, chi nhánh và nông trường', 'ThanhVien.dc.html'],
+['Trang', 'Lĩnh vực & Sản phẩm', 'Cao su, chỉ thun, gỗ, nông sản, khách sạn, đầu tư', 'SanPham.dc.html'],
+['Trang', 'Thông số kỹ thuật cao su', 'Tiêu chuẩn SVR và latex, đóng gói, bảo quản', 'ChiTietSanPham.dc.html'],
+['Trang', 'Phát triển bền vững', 'FSC, EUDR, chính sách, báo cáo giám sát', 'BenVung.dc.html'],
+['Trang', 'Quan hệ cổ đông', 'Thông tin công bố, DRG trên UPCoM, lưu trữ 2018–2019', 'CoDong.dc.html'],
+['Trang', 'Tin tức', 'Sự kiện, mời thầu, thị trường, Đảng & đoàn thể, video', 'TinTuc.dc.html'],
+['Trang', 'Liên hệ', 'Địa chỉ, điện thoại, form yêu cầu báo giá', 'LienHe.dc.html'],
+['Sản phẩm', 'SVR 3L', 'Cao su khối màu sáng, chất bẩn ≤ 0,03%', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR L', 'Màu rất sáng, chất bẩn ≤ 0,02%', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR 5', 'Chất bẩn ≤ 0,05%, PRI ≥ 60', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR CV60', 'Độ nhớt Mooney 60 ± 5', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR CV50', 'Độ nhớt Mooney 50 ± 5', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR 10', 'Lốp xe, chất bẩn ≤ 0,08%', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR 10CV', 'Lốp xe, Mooney 60 (+7/−5)', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'SVR 20', 'Lốp xe, chất bẩn ≤ 0,16%', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'Latex HA', 'Mủ ly tâm amoniac cao, DRC ≥ 60%', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'Latex LA', 'Mủ ly tâm amoniac thấp, NH₃ ≤ 0,29%', 'ChiTietSanPham.dc.html'],
+['Sản phẩm', 'Chỉ thun cao su', 'Chỉ sợi trắng và đen – Dakruthread', 'SanPham.dc.html'],
+['Sản phẩm', 'Chuối Cavendish, chanh dây', 'Nông sản Cao nguyên, VietGAP, GlobalGAP', 'SanPham.dc.html'],
+['Đơn vị', 'Dakrutech', 'Tư vấn kỹ thuật, kiểm tra chất lượng, cung ứng vật tư', 'ThanhVien.dc.html'],
+['Đơn vị', 'Dakrufund', 'Quỹ tín dụng nhân dân cao su Đắk Lắk', 'ThanhVien.dc.html'],
+['Đơn vị', 'Dakruwood', 'Chế biến gỗ cao su', 'ThanhVien.dc.html'],
+['Đơn vị', 'Daknoruco', 'CTCP Cao su Daknoruco', 'ThanhVien.dc.html'],
+['Đơn vị', 'Dakmoruco', 'Mondulkiri, Campuchia', 'ThanhVien.dc.html'],
+['Đơn vị', 'Dak Lao Ruco', 'Champasak, Lào', 'ThanhVien.dc.html'],
+['Đơn vị', 'Dakruco Hotels', 'Khách sạn tại Buôn Ma Thuột', 'ThanhVien.dc.html'],
+['Đơn vị', 'Nông trường Cư Bao', 'Nông nghiệp công nghệ cao, Buôn Hồ', 'ThanhVien.dc.html'],
+['Đơn vị', 'Nông trường 19/8, Cư Kpô, Cư M’gar, Cuôr Đăng, Phú Xuân', 'Các nông trường cao su', 'ThanhVien.dc.html'],
+['Tài liệu', 'Báo cáo tài chính quý III/2026', 'Hợp nhất và riêng', 'CoDong.dc.html'],
+['Tài liệu', 'Nghị quyết HĐQT 2026', 'Lần 25, 26 – nhiệm kỳ II', 'CoDong.dc.html'],
+['Tài liệu', 'Nghị quyết ĐHĐCĐ thường niên 2019', 'Lưu trữ quan hệ cổ đông 2018–2019', 'CoDong.dc.html'],
+['Tài liệu', 'Báo cáo giám sát FSC', 'HCVF, EPI, xã hội, phục hồi hệ sinh thái', 'BenVung.dc.html'],
+['Tài liệu', 'Bản đồ FSC 2025', 'Nông trường 19/8, Phú Xuân, Cư M’gar, Cư Kpô', 'BenVung.dc.html'],
+['Tài liệu', 'Brochure Nông sản Cao nguyên', 'Giới thiệu chuối Cavendish (PDF)', 'SanPham.dc.html'],
+['Tài liệu', 'Giấy chứng nhận ĐKKD, bảng hiệu & logo', 'Thông tin pháp lý và nhận diện', 'GioiThieu.dc.html'],
+['Tin tức', 'Dakmoruco 20 năm tại Mondulkiri', 'Sự kiện · 04/12/2026', 'TinTuc.dc.html'],
+['Tin tức', 'Thư mời báo giá vật tư chăm sóc vườn cây 2027', 'Mời thầu · 12/2026', 'TinTuc.dc.html'],
+['Tin tức', 'Hội nghị quán triệt Quy định 144 và Chỉ thị 35', 'Đảng & đoàn thể', 'TinTuc.dc.html'],
+['Tin tức', 'Họp Đại hội cổ đông Công ty Cổ phần Cao su Đắk Lắk', 'Video · 21/06/2023', 'TinTuc.dc.html']
+].map(([type, title, sub, href]) => ({ type, title, sub, href }));
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[’']/g, '');
+const q = (this.state && this.state.q) || '';
+const words = fold(q).split(/\s+/).filter(Boolean);
+const hits = words.length ? idx.filter(r => { const t = fold(r.type + ' ' + r.title + ' ' + r.sub); return words.every(w => t.indexOf(w) >= 0); }) : idx.slice(0, 8);
+const set = v => () => this.setState({ q: v });
+return {
+q,
+setQ: e => this.setState({ q: (e && e.target) ? e.target.value : String(e || '') }),
+chips: ['SVR 3L', 'FSC', 'Báo cáo tài chính', 'Cư Bao', 'Video'].map(label => ({ label, pick: set(label) })),
+results: hits,
+empty: words.length > 0 && hits.length === 0,
+summary: words.length ? (hits.length + ' kết quả cho “' + q + '”') : 'Mục được tìm nhiều'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dakruco - Chân trang</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</helmet>
+<footer style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #082A1D; color: #C9D4CC; width: 100%;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px;">
+<div style="flex: 2 1 300px;">
+<div style="display: flex; align-items: center; gap: 12px;"><img src="img/logo.png" alt="{{t.logoAlt}}" style="width: 46px; height: 46px; border-radius: 50%; background: #FFFFFF;"><span style="font-family: 'Noto Serif', serif; font-weight: 800; font-size: 26px; color: #FFFFFF; letter-spacing: 0.02em;">DAKRUCO</span></div>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 1.75; white-space: pre-line;">{{t.address}}</p>
+</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
+<div style="font-weight: 700; color: #FFFFFF;">{{c.title}}</div>
+<sc-for list="{{c.links}}" as="l" hint-placeholder-count="5"><a href="{{l.href}}" style="{{l.style}}">{{l.label}}</a></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8FA396; border-top: 1px solid #1B4434;">
+<span>{{t.copy}}</span>
+<span>ISO 9001:2015 · ISO 14001:2015 · FSC CoC · VietGAP · GlobalGAP</span>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["vi","en"],"default":"vi"},"$preview":{"width":1440,"height":440}}'>
+class Component extends DCLogic {
+renderVals() {
+const en = (this.props.lang ?? 'vi') === 'en';
+const f = name => name + (en ? 'EN' : '') + '.dc.html';
+const plain = 'color: #C9D4CC; text-decoration: none;';
+const L = (label, href, strong) => ({ label, href, style: strong ? 'color: #C3E27D; text-decoration: none; font-weight: 700;' : plain });
+const members = ['Dakruthread', 'Dakrutech', 'Dakrufund', 'Dakruwood', 'Dakmoruco · Dak Lao Ruco', 'Dakruco Hotels'].map(n => L(n, f('ThanhVien')));
+const T = en ? {
+logoAlt: 'Dakruco logo',
+address: 'Dak Lak Rubber Joint Stock Company\n30 Nguyen Chi Thanh, Tan An Ward, Buon Ma Thuot, Dak Lak, Vietnam\nTel +84 262 3865 015 · Fax +84 262 3865 041\ncaosu@dakruco.com · Tax code 6000175829',
+copy: '© 2026 Dak Lak Rubber Joint Stock Company',
+cols: [
+{ title: 'Explore', links: [L('About us', f('GioiThieu')), L('Business & products', f('SanPham')), L('Sustainability', f('BenVung')), L('Investor relations', f('CoDong')), L('News', f('TinTuc')), L('Contact', f('LienHe'))] },
+{ title: 'Member units', links: members.concat([L('All 16 units →', f('ThanhVien'), true)]) },
+{ title: 'Staff portal', links: [L('Documents & workflow', '#'), L('Staff email', '#'), L('Online data', '#'), L('Internal news', '#')] },
+{ title: 'Resources', links: [L('Technical specifications', f('ChiTietSanPham')), L('Highland Produce brochure (PDF)', '#'), L('Business registration', f('GioiThieu') + '#noi-bo'), L('Signage & logo', f('GioiThieu') + '#noi-bo'), L('Search', f('TimKiem'))] }
+]
+} : {
+logoAlt: 'Logo Dakruco',
+address: 'Công ty Cổ phần Cao su Đắk Lắk\n30 Nguyễn Chí Thanh, P. Tân An, TP. Buôn Ma Thuột, Đắk Lắk\nĐT 0262 3865 015 · Fax 0262 3865 041\ncaosu@dakruco.com · MST 6000175829',
+copy: '© 2026 Công ty Cổ phần Cao su Đắk Lắk',
+cols: [
+{ title: 'Khám phá', links: [L('Giới thiệu', f('GioiThieu')), L('Lĩnh vực & Sản phẩm', f('SanPham')), L('Phát triển bền vững', f('BenVung')), L('Quan hệ cổ đông', f('CoDong')), L('Tin tức', f('TinTuc')), L('Liên hệ', f('LienHe'))] },
+{ title: 'Đơn vị thành viên', links: members.concat([L('Xem đủ 16 đơn vị →', f('ThanhVien'), true)]) },
+{ title: 'Cổng nội bộ', links: [L('Văn bản & điều hành', '#'), L('Email nội bộ', '#'), L('Số liệu online', '#'), L('Tin nội bộ', '#')] },
+{ title: 'Tài liệu', links: [L('Thông số kỹ thuật', f('ChiTietSanPham')), L('Brochure Nông sản Cao nguyên (PDF)', '#'), L('Giấy chứng nhận ĐKKD', f('GioiThieu') + '#noi-bo'), L('Bảng hiệu & logo', f('GioiThieu') + '#noi-bo'), L('Tìm kiếm', f('TimKiem'))] }
+]
+};
+return { t: T, cols: T.cols };
+}
+}
+</script>
+</body>
+</html>
