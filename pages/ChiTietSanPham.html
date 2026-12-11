@@ -89,7 +89,7 @@
 <div style="font-size: 20px; font-weight: 700;">Cần COA hoặc báo giá {{cur.code}}?</div>
 <div style="font-size: 15px; color: #D7EADF; margin-top: 6px;">Gửi số lượng, cảng đến và thời gian giao hàng mong muốn.</div>
 </div>
-<a href="LienHe.dc.html" style="background: #F7FAF8; color: #13201A; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Yêu cầu báo giá</a>
+<a href="LienHe.dc.html" onClick="{{rfq}}" style="background: #F7FAF8; color: #13201A; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none;">Yêu cầu báo giá</a>
 </div>
 </div>
 </section>
@@ -168,6 +168,7 @@ const mk = (g, i) => ({ code: g.code, pick: () => this.setState({ picked: i }), 
 const val = (g, i) => g.specs[i] ? g.specs[i].v : '–';
 const mv = g => { const m = g.specs.find(s => s.k.indexOf('Mooney') >= 0); return m ? m.v : '–'; };
 return {
+rfq: () => { try { window.sessionStorage.setItem('dk-rfq', JSON.stringify({ code: all[picked].code })); } catch (e) {} },
 block: grades.map((g, i) => mk(g, i)),
 latex: lat.map((g, i) => mk(g, i + grades.length)),
 cur: all[picked],

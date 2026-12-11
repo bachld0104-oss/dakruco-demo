@@ -32,13 +32,13 @@
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px;">
 <div role="tablist" aria-label="Categories" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #DCE7E0;">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px;">
 <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
 <a href="{{n.href}}" style="flex: 1 1 340px; max-width: 376px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
 <sc-if value="{{n.img}}" hint-placeholder-val="{{ true }}"><div style="position: relative; aspect-ratio: 4 / 3; background: #EEF4F0;"><img src="{{n.img}}" alt="{{n.title}}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"><span style="position: absolute; left: 14px; top: 14px; background: #F7FAF8; color: #0A3D2A; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;">{{n.catLabel}}</span></div></sc-if>
-<sc-if value="{{n.noImg}}" hint-placeholder-val="{{ false }}"><div style="{{n.tile}}"><span style="font-family: 'Noto Serif', serif; font-size: 24px; font-weight: 800;">{{n.catLabel}}</span><span aria-hidden="true" style="font-size: 30px; line-height: 1;">{{n.badge}}</span></div></sc-if>
+<sc-if value="{{n.noImg}}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #EEF4F0; color: #0A3D2A;"><span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #0A3D2A; color: #F7FAF8; display: flex; align-items: center; justify-content: center; font-size: 24px; padding-left: 4px;">▶</span><span style="font-size: 14px; font-weight: 700;">{{n.catLabel}}</span></div></sc-if>
 <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
 <span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{n.date}}</span>
 <span style="font-size: 18px; font-weight: 700; line-height: 1.45;">{{n.title}}</span>
@@ -54,17 +54,20 @@
 <p style="margin: 28px 0 0; font-size: 13px; color: #6A766D;">Titles, dates and images come from the News section of dakruco.com; open an item to read the original in Vietnamese.</p>
 </section>
 
-<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
-<div style="background: #EEF4F0; border-radius: 24px; padding: 40px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; justify-content: space-between;">
-<div style="flex: 1 1 400px;">
-<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">Get tender notices &amp; news</h2>
-<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #3A4A40;">Requests for quotation, invitations to bid and company news, sent to your inbox.</p>
+<section id="moi-thau" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
+<div style="background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 24px; padding: 40px 44px;">
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px; color: #0A3D2A;">Tenders &amp; bids</h2>
+<p style="margin: 10px 0 0; max-width: 760px; font-size: 16px; line-height: 1.65; color: #4A5A50;">Requests for quotation, invitations to bid and contractor award decisions published by Dakruco. Open a row to see the original notice on dakruco.com (Vietnamese).</p>
+<div role="list" aria-label="Tender notices" style="margin-top: 24px; border-top: 2px solid #0A3D2A;">
+<sc-for list="{{tenders}}" as="d" hint-placeholder-count="7">
+<a role="listitem" href="{{d.href}}" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<span style="flex: 0 0 104px; font-size: 14px; font-weight: 600; color: #6A766D;">{{d.date}}</span>
+<span style="flex: 1 1 380px; font-size: 16px; font-weight: 600; line-height: 1.5;">{{d.title}}</span>
+<span style="{{d.badge}}">{{d.kind}}</span>
+<span style="flex: 0 0 auto; font-size: 14px; font-weight: 700; color: #0B6B43;">View ↗</span>
+</a>
+</sc-for>
 </div>
-<form style="flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 10px;">
-<label for="email-tin" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Email</label>
-<input id="email-tin" type="email" placeholder="Your email" style="flex: 1 1 240px; min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 6px; padding: 0 20px; font-family: inherit; font-size: 16px; background: #F7FAF8;">
-<button type="button" style="min-height: 50px; padding: 0 24px; border: none; border-radius: 6px; background: #0A3D2A; color: #F7FAF8; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">Subscribe</button>
-</form>
 </div>
 </section>
 
@@ -74,50 +77,39 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
 class Component extends DCLogic {
 renderVals() {
-const tile = 'aspect-ratio: 4 / 3; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px 24px; box-sizing: border-box; ';
-const look = {
-event: tile + 'background: #0A3D2A; color: #F7FAF8;',
-tender: tile + 'background: #0B6B43; color: #F7FAF8;',
-market: tile + 'background: #EEF4F0; color: #0A3D2A;',
-party: tile + 'background: #7A2E2A; color: #FFF6EE;',
-video: tile + 'background: #13201A; color: #F7FAF8;'
-};
-const catLabel = {"event": "Events", "tender": "Tenders", "market": "Market", "party": "Party & unions", "video": "Video"};
-const all = [
-{"cat": "tender", "date": "10/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1774-thu-moi-tham-gia-chao-gia-lan-2-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", "img": "img/thong-bao.jpg", "title": "Invitation to bid (round 2): purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation under Project 104", "src": ""},
-{"cat": "tender", "date": "08/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1771-thu-moi-bao-gia-vat-tu-cham-soc-vuon-cay-cao-su-nam-2027", "img": "", "title": "Request for quotation: plantation maintenance supplies for 2027", "src": ""},
-{"cat": "event", "date": "06/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1773-dakmoruco-danh-dau-chang-duong-20-nam-phat-trien-tai-mondulkiri", "img": "img/tin-1773.jpg", "title": "Dakmoruco marks 20 years of growth in Mondulkiri", "src": ""},
-{"cat": "event", "date": "02/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1772-dakruco-khen-thuong-hai-don-vi-hoan-thanh-vuot-ke-hoach-nam-2026", "img": "img/tin-1772.jpg", "title": "Dakruco rewards two units for beating their 2026 plan early", "src": ""},
-{"cat": "tender", "date": "02/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1769-thu-moi-tham-gia-chao-gia-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", "img": "img/thong-bao.jpg", "title": "Invitation to bid: purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation under Project 104", "src": ""},
-{"cat": "tender", "date": "30/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1770-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-chen-hung-mu-0-75-lit", "img": "", "title": "Decision approving the contractor for latex collection cups (0.75 litre)", "src": ""},
-{"cat": "market", "date": "18/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/thitruong/item/1766-https-vietnambiz-vn-gia-cao-su-hom-nay-1811-dong-loat-di-xuong-theo-gia-dau-20261117234959589-htm", "img": "", "title": "Rubber prices on 18 Nov: down across the board with oil", "src": "Source: Doanh Nghiep & Kinh Doanh"},
-{"cat": "tender", "date": "18/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1767-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-pallet-nhua", "img": "", "title": "Decision approving the contractor for plastic pallets", "src": ""},
-{"cat": "tender", "date": "05/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1765-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-phan-lan-nung-chay-cham-soc-vuon-sau-rieng-tai-nt-cu-bao", "img": "", "title": "Decision approving the contractor for fused phosphate fertiliser for the Cu Bao durian orchard", "src": ""},
-{"cat": "tender", "date": "30/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1764-drg-qd301026", "img": "", "title": "Decision approving the contractor for 99% acetic acid", "src": ""},
-{"cat": "event", "date": "20/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1761-dakruco-chuc-mung-ngay-phu-nu-viet-nam-20-10", "img": "img/tin-1761.jpg", "title": "Dakruco celebrates Vietnamese Women’s Day, 20 October", "src": ""},
-{"cat": "event", "date": "05/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1762-doan-dai-bieu-cap-cao-tinh-champasak-lao-tham-va-lam-viec-tai-dakruco", "img": "img/tin-1762.jpg", "title": "High-level delegation from Champasak province (Laos) visits Dakruco", "src": ""},
-{"cat": "event", "date": "02/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1763-dakruco-no-luc-hoan-thanh-ke-hoach-9-thang-tang-toc-quy-iv-2026", "img": "img/tin-1763.jpg", "title": "Dakruco completes its nine-month plan and speeds up for Q4/2026", "src": ""},
-{"cat": "market", "date": "30/06/2026", "href": "https://www.dakruco.com/index.php/tintuc/thitruong/item/1666-https-vietnambiz-vn-gia-cao-su-hom-nay-306-nhat-ban-tang-nhe-nho-gia-dau-trong-khi-dong-yen-thap-nhat-gan-40-nam-20266307223532-htm", "img": "", "title": "Rubber prices on 30 Jun: Japan edges up on oil as the yen nears a 40-year low", "src": "Source: Doanh Nghiep & Kinh Doanh"},
-{"cat": "market", "date": "26/06/2026", "href": "https://www.dakruco.com/index.php/tintuc/thitruong/item/1718-https-thoibaotaichinhvietnam-vn-ngay-266-gia-cao-su-the-gioi-bien-dong-trai-chieu-199695-html", "img": "", "title": "26 Jun: world rubber prices move in mixed directions", "src": "Source: Vietnam Financial Times"},
-{"cat": "party", "date": "19/08/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1192-drg-tn08", "img": "img/tin-1192.jpg", "title": "Company Youth Union hands over the 2024 “Charity House”", "src": ""},
-{"cat": "party", "date": "10/07/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1164-drg-tnt71", "img": "img/tin-1164.jpg", "title": "Company Party Committee joins the national briefing on Politburo Regulation 144 and Directive 35", "src": ""},
-{"cat": "party", "date": "08/07/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1161-drg-tnt7", "img": "img/tin-1161.jpg", "title": "“Pink Holiday” international volunteer campaign at Dakmoruco, Mondulkiri, Cambodia", "src": ""},
-{"cat": "video", "date": "21/06/2023", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/980-dakruco-drg-20230621", "img": "", "title": "General Meeting of Shareholders of Dak Lak Rubber JSC", "src": "Source: DRT.VN"},
-{"cat": "video", "date": "21/06/2022", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/850-dakruco-drg-20220620", "img": "", "title": "Certified sustainable rubber could lift export prices 10–15 times", "src": "Source: vtv.vn"},
-{"cat": "video", "date": "23/05/2022", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/845-dakruco-drg-20220523", "img": "", "title": "Dak Lak Rubber JSC meets workers during Workers’ Month 2022", "src": "Source: DRT Dak Lak"}
-];
-const cats = [["All", null], ["Events", 'event'], ["Tenders & bids", 'tender'], ["Market", 'market'], ["Party & unions", 'party'], ["Video", 'video']];
+const catLabel = {"event": "Events", "party": "Party & unions", "video": "Video"};
+const all = [{"cat": "event", "video": false, "date": "06/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1773-dakmoruco-danh-dau-chang-duong-20-nam-phat-trien-tai-mondulkiri", "img": "img/tin-1773.jpg", "title": "Dakmoruco marks 20 years of growth in Mondulkiri", "src": ""},
+{"cat": "event", "video": false, "date": "02/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1772-dakruco-khen-thuong-hai-don-vi-hoan-thanh-vuot-ke-hoach-nam-2026", "img": "img/tin-1772.jpg", "title": "Dakruco rewards two units for beating their 2026 plan early", "src": ""},
+{"cat": "event", "video": false, "date": "20/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1761-dakruco-chuc-mung-ngay-phu-nu-viet-nam-20-10", "img": "img/tin-1761.jpg", "title": "Dakruco celebrates Vietnamese Women’s Day, 20 October", "src": ""},
+{"cat": "event", "video": false, "date": "05/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1762-doan-dai-bieu-cap-cao-tinh-champasak-lao-tham-va-lam-viec-tai-dakruco", "img": "img/tin-1762.jpg", "title": "High-level delegation from Champasak province (Laos) visits Dakruco", "src": ""},
+{"cat": "event", "video": false, "date": "02/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1763-dakruco-no-luc-hoan-thanh-ke-hoach-9-thang-tang-toc-quy-iv-2026", "img": "img/tin-1763.jpg", "title": "Dakruco completes its nine-month plan and speeds up for Q4/2026", "src": ""},
+{"cat": "party", "video": false, "date": "19/08/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1192-drg-tn08", "img": "img/tin-1192.jpg", "title": "Company Youth Union hands over the 2024 “Charity House”", "src": ""},
+{"cat": "party", "video": false, "date": "10/07/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1164-drg-tnt71", "img": "img/tin-1164.jpg", "title": "Company Party Committee joins the national briefing on Politburo Regulation 144 and Directive 35", "src": ""},
+{"cat": "party", "video": false, "date": "08/07/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1161-drg-tnt7", "img": "img/tin-1161.jpg", "title": "“Pink Holiday” international volunteer campaign at Dakmoruco, Mondulkiri, Cambodia", "src": ""},
+{"cat": "event", "video": true, "date": "21/06/2023", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/980-dakruco-drg-20230621", "img": "", "title": "General Meeting of Shareholders of Dak Lak Rubber JSC", "src": "Source: DRT.VN"},
+{"cat": "event", "video": true, "date": "21/06/2022", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/850-dakruco-drg-20220620", "img": "", "title": "Certified sustainable rubber could lift export prices 10–15 times", "src": "Source: vtv.vn"},
+{"cat": "event", "video": true, "date": "23/05/2022", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/845-dakruco-drg-20220523", "img": "", "title": "Dak Lak Rubber JSC meets workers during Workers’ Month 2022", "src": "Source: DRT Dak Lak"}];
+const tenders = [{"date": "10/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1774-thu-moi-tham-gia-chao-gia-lan-2-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", "title": "Invitation to bid (round 2): purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation under Project 104", "kind": "Invitation"},
+{"date": "08/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1771-thu-moi-bao-gia-vat-tu-cham-soc-vuon-cay-cao-su-nam-2027", "title": "Request for quotation: plantation maintenance supplies for 2027", "kind": "Invitation"},
+{"date": "02/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1769-thu-moi-tham-gia-chao-gia-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", "title": "Invitation to bid: purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation under Project 104", "kind": "Invitation"},
+{"date": "30/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1770-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-chen-hung-mu-0-75-lit", "title": "Decision approving the contractor for latex collection cups (0.75 litre)", "kind": "Award"},
+{"date": "18/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1767-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-pallet-nhua", "title": "Decision approving the contractor for plastic pallets", "kind": "Award"},
+{"date": "05/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1765-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-phan-lan-nung-chay-cham-soc-vuon-sau-rieng-tai-nt-cu-bao", "title": "Decision approving the contractor for fused phosphate fertiliser for the Cu Bao durian orchard", "kind": "Award"},
+{"date": "30/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1764-drg-qd301026", "title": "Decision approving the contractor for 99% acetic acid", "kind": "Award"}];
+const cats = [["All", null], ["Events & video", 'event'], ["Party & unions", 'party']];
 const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
 const more = !!(this.state && this.state.more);
 const base = 'padding: 9px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
 const list = cats[sel][1] ? all.filter(n => n.cat === cats[sel][1]) : all;
 const shown = more ? list : list.slice(0, 9);
+const badge = 'flex: 0 0 auto; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; ';
 return {
 tabs: cats.map(([label], i) => ({ label, pick: () => this.setState({ tab: i, more: false }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') })),
-items: shown.map(n => ({ ...n, noImg: !n.img, catLabel: catLabel[n.cat], tile: look[n.cat], badge: n.cat === 'video' ? '▶' : '', foot: n.cat === 'video' ? "Watch video ↗" : "Read original (Vietnamese) ↗" })),
+items: shown.map(n => ({ ...n, noImg: !n.img, catLabel: n.video ? catLabel.video : catLabel[n.cat], foot: n.video ? "Watch video ↗" : "Read original (Vietnamese) ↗" })),
 hasMore: list.length > shown.length,
 moreLabel: 'Show ' + (list.length - shown.length) + ' more',
-showMore: () => this.setState({ more: true })
+showMore: () => this.setState({ more: true }),
+tenders: tenders.map(d => ({ ...d, badge: badge + (d.kind === "Award" ? 'background: #FFF4D6; color: #6B4A00;' : 'background: #EEF4F0; color: #064E32;') }))
 };
 }
 }

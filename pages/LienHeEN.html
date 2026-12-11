@@ -26,25 +26,29 @@
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 40px 0; align-items: flex-start;">
 <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F5A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
-<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px;">We have received your request</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40; max-width: 520px;">The responsible team will reply by email as soon as possible. Thank you for your interest in Dakruco.</p>
-<button type="button" onClick="{{reset}}" style="margin-top: 8px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">Send another request</button>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px;">Your email is ready to send</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40; max-width: 560px;">Your email app has opened a message to <strong>caosu@dakruco.com</strong> with everything filled in. Check it and press Send in your email app to finish.</p>
+<a href="{{mailto}}" style="font-size: 15px; font-weight: 700;">Email app didn’t open? Click here to open the message again</a>
+<p style="margin: 0; font-size: 14px; color: #6A766D;">Or write to caosu@dakruco.com, phone +84 262 3865 015.</p>
+<button type="button" onClick="{{reset}}" style="margin-top: 8px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">Write another request</button>
 </div>
 </sc-if>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
 <h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">Send request</h2>
-<form style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 18px;">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-ten" style="font-size: 14px; font-weight: 600;">Full name</label><input id="lh-ten" type="text" placeholder="Jane Smith" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-cty" style="font-size: 14px; font-weight: 600;">Company</label><input id="lh-cty" type="text" placeholder="Company name" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-email" style="font-size: 14px; font-weight: 600;">Email</label><input id="lh-email" type="email" placeholder="ten@congty.com" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-sdt" style="font-size: 14px; font-weight: 600;">Phone</label><input id="lh-sdt" type="tel" placeholder="0900 000 000" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nhucau" style="font-size: 14px; font-weight: 600;">Enquiry type</label>
-<select id="lh-nhucau" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A;">
-<option>Quotation: SVR block rubber</option><option>Quotation: centrifuged latex HA / LA</option><option>Rubber thread</option><option>Rubberwood</option><option>Cavendish bananas, passion fruit</option><option>Hotel rooms and conferences</option><option>Investor relations</option><option>Other</option>
-</select></div>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nd" style="font-size: 14px; font-weight: 600;">Message</label><textarea id="lh-nd" rows="5" placeholder="Grade, volume, delivery market…" style="border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 14px 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; resize: vertical;"></textarea></div>
+<sc-if value="{{rfq}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; display: inline-block; background: #EEF4F0; color: #064E32; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700;">Quotation request for {{rfq}}</p></sc-if>
+<form novalidate style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 18px;">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-ten" style="font-size: 14px; font-weight: 600;">Full name <span aria-hidden="true" style="color: #A33A2E;">*</span></label><input id="lh-ten" type="text" autocomplete="name" value="{{f.ten}}" onInput="{{on.ten}}" placeholder="Jane Smith" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-cty" style="font-size: 14px; font-weight: 600;">Company</label><input id="lh-cty" type="text" autocomplete="organization" value="{{f.cty}}" onInput="{{on.cty}}" placeholder="Company name" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-email" style="font-size: 14px; font-weight: 600;">Email <span aria-hidden="true" style="color: #A33A2E;">*</span></label><input id="lh-email" type="text" inputmode="email" autocomplete="email" spellcheck="false" value="{{f.email}}" onInput="{{on.email}}" placeholder="name@company.com" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-sdt" style="font-size: 14px; font-weight: 600;">Phone</label><input id="lh-sdt" type="tel" autocomplete="tel" value="{{f.sdt}}" onInput="{{on.sdt}}" placeholder="+84 900 000 000" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px;"><span id="lh-need-l" style="font-size: 14px; font-weight: 600;">Enquiry type</span>
+<div role="radiogroup" aria-labelledby="lh-need-l" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{needs}}" as="o" hint-placeholder-count="8"><button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nd" style="font-size: 14px; font-weight: 600;">Message <span aria-hidden="true" style="color: #A33A2E;">*</span></label><textarea id="lh-nd" rows="6" onInput="{{on.nd}}" placeholder="Grade, volume, delivery market…" style="border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 14px 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; resize: vertical; width: 100%;">{{f.nd}}</textarea></div>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="flex: 1 1 100%; margin: 0; background: #FBECE8; color: #8A2A1E; border-radius: 10px; padding: 12px 16px; font-size: 15px; font-weight: 600;">{{err}}</p></sc-if>
 <div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-<span style="font-size: 14px; color: #6A766D;">Your details are used only to respond to your request.</span>
+<span style="font-size: 14px; color: #6A766D;">Your details are used only to respond to your request. * required</span>
 <button type="button" onClick="{{send}}" style="min-height: 52px; padding: 0 30px; border: none; border-radius: 6px; background: #0B6B43; color: #F7FAF8; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">Send request</button>
 </div>
 </form>
@@ -87,8 +91,37 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
 class Component extends DCLogic {
 renderVals() {
-const sent = !!(this.state && this.state.sent);
-return { sent, notSent: !sent, send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) };
+const st = this.state || {};
+if (this._pf === undefined) {
+  this._pf = null;
+  try { const raw = window.sessionStorage.getItem('dk-rfq'); if (raw) { this._pf = JSON.parse(raw); window.sessionStorage.removeItem('dk-rfq'); } } catch (e) { this._pf = null; }
+}
+const pf = this._pf;
+const opts = ["Quotation: SVR block rubber", "Quotation: centrifuged latex HA / LA", "Rubber thread", "Rubberwood", "Cavendish bananas, passion fruit", "Hotel rooms and conferences", "Investor relations", "Other"];
+const f0 = { ten: '', cty: '', email: '', sdt: '', nd: pf && pf.code ? "Product: {c}\nVolume (tonnes): \nDestination port / Incoterms: \nPreferred delivery time: ".replace('{c}', pf.code) : '' };
+const f = Object.assign({}, f0, st.f || {});
+const need = st.need != null ? st.need : (pf && /latex/i.test(pf.code || '') ? 1 : 0);
+const keep = k => e => { const v = e && e.target ? e.target.value : String(e || ''); this.setState(s => ({ err: "", f: Object.assign({}, f0, s.f || {}, { [k]: v }) })); };
+const chip = 'min-height: 44px; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ';
+const L = ["Name", "Company", "Email", "Phone", "Enquiry", "Message"];
+const mail = () => {
+  const body = [L[0] + ': ' + f.ten, L[1] + ': ' + (f.cty || '-'), L[2] + ': ' + f.email, L[3] + ': ' + (f.sdt || '-'), L[4] + ': ' + opts[need], '', L[5] + ':', f.nd].join('\n');
+  return 'mailto:caosu@dakruco.com?subject=' + encodeURIComponent("[Website] " + opts[need] + ' – ' + (f.cty || f.ten)) + '&body=' + encodeURIComponent(body);
+};
+const sent = !!st.sent;
+return {
+f, sent, notSent: !sent, err: st.err || '', rfq: pf && pf.code ? pf.code : '', mailto: st.mailto || '#',
+on: { ten: keep('ten'), cty: keep('cty'), email: keep('email'), sdt: keep('sdt'), nd: keep('nd') },
+needs: opts.map((label, i) => ({ label, on: i === need ? 'true' : 'false', pick: () => this.setState({ need: i }), style: chip + (i === need ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #FFFFFF; color: #13201A; border: 2px solid #C3D3CA;') })),
+send: () => {
+  const err = !f.ten.trim() ? "Please enter your full name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()) ? "Please enter a valid email (e.g. name@company.com)." : !f.nd.trim() ? "Please describe your request." : '';
+  if (err) { this.setState({ err }); return; }
+  const url = mail();
+  this.setState({ sent: true, err: '', mailto: url });
+  try { window.location.href = url; } catch (e) {}
+},
+reset: () => { this._pf = null; this.setState({ sent: false, err: '', f: null, need: null, mailto: '' }); }
+};
 }
 }
 </script>

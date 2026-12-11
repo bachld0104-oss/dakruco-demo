@@ -36,6 +36,7 @@ const en = (this.props.lang ?? 'vi') === 'en';
 const f = name => name + (en ? 'EN' : '') + '.dc.html';
 const plain = 'color: #C9D4CC; text-decoration: none;';
 const L = (label, href, strong) => ({ label, href, style: strong ? 'color: #C3E27D; text-decoration: none; font-weight: 700;' : plain });
+const BR = 'https://www.dakruco.com/images/demo/DRG/2020/Dakruco%20Banana.pdf';
 const members = ['Dakruthread', 'Dakrutech', 'Dakrufund', 'Dakruwood', 'Dakmoruco · Dak Lao Ruco', 'Dakruco Hotels'].map(n => L(n, f('ThanhVien')));
 const T = en ? {
 logoAlt: 'Dakruco logo',
@@ -44,8 +45,7 @@ copy: '© 2026 Dak Lak Rubber Joint Stock Company',
 cols: [
 { title: 'Explore', links: [L('About us', f('GioiThieu')), L('Business & products', f('SanPham')), L('Sustainability', f('BenVung')), L('Investor relations', f('CoDong')), L('News', f('TinTuc')), L('Contact', f('LienHe'))] },
 { title: 'Member units', links: members.concat([L('All 16 units →', f('ThanhVien'), true)]) },
-{ title: 'Staff portal', links: [L('Documents & workflow', '#'), L('Staff email', '#'), L('Online data', '#'), L('Internal news', '#')] },
-{ title: 'Resources', links: [L('Technical specifications', f('ChiTietSanPham')), L('Highland Produce brochure (PDF)', '#'), L('Business registration', f('GioiThieu') + '#noi-bo'), L('Signage & logo', f('GioiThieu') + '#noi-bo'), L('Search', f('TimKiem'))] }
+{ title: 'Resources', links: [L('Technical specifications', f('ChiTietSanPham')), L('Highland Produce brochure (PDF)', BR), L('Business registration', f('GioiThieu') + '#noi-bo'), L('Signage & logo', f('GioiThieu') + '#noi-bo'), L('Search', f('TimKiem'))] }
 ]
 } : {
 logoAlt: 'Logo Dakruco',
@@ -54,8 +54,7 @@ copy: '© 2026 Công ty Cổ phần Cao su Đắk Lắk',
 cols: [
 { title: 'Khám phá', links: [L('Giới thiệu', f('GioiThieu')), L('Lĩnh vực & Sản phẩm', f('SanPham')), L('Phát triển bền vững', f('BenVung')), L('Quan hệ cổ đông', f('CoDong')), L('Tin tức', f('TinTuc')), L('Liên hệ', f('LienHe'))] },
 { title: 'Đơn vị thành viên', links: members.concat([L('Xem đủ 16 đơn vị →', f('ThanhVien'), true)]) },
-{ title: 'Cổng nội bộ', links: [L('Văn bản & điều hành', '#'), L('Email nội bộ', '#'), L('Số liệu online', '#'), L('Tin nội bộ', '#')] },
-{ title: 'Tài liệu', links: [L('Thông số kỹ thuật', f('ChiTietSanPham')), L('Brochure Nông sản Cao nguyên (PDF)', '#'), L('Giấy chứng nhận ĐKKD', f('GioiThieu') + '#noi-bo'), L('Bảng hiệu & logo', f('GioiThieu') + '#noi-bo'), L('Tìm kiếm', f('TimKiem'))] }
+{ title: 'Tài liệu', links: [L('Thông số kỹ thuật', f('ChiTietSanPham')), L('Brochure Nông sản Cao nguyên (PDF)', BR), L('Giấy chứng nhận ĐKKD', f('GioiThieu') + '#noi-bo'), L('Bảng hiệu & logo', f('GioiThieu') + '#noi-bo'), L('Tìm kiếm', f('TimKiem'))] }
 ]
 };
 return { t: T, cols: T.cols };

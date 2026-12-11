@@ -26,25 +26,29 @@
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 40px 0; align-items: flex-start;">
 <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F5A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
-<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px;">Đã nhận yêu cầu của bạn</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40; max-width: 520px;">Bộ phận phụ trách sẽ phản hồi qua email trong thời gian sớm nhất. Cảm ơn bạn đã quan tâm đến Dakruco.</p>
-<button type="button" onClick="{{reset}}" style="margin-top: 8px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">Gửi yêu cầu khác</button>
+<h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 34px;">Email đã được soạn sẵn</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3A4A40; max-width: 560px;">Ứng dụng email trên máy bạn đã mở một thư gửi <strong>caosu@dakruco.com</strong> với đầy đủ nội dung. Hãy kiểm tra lại và bấm Gửi trong ứng dụng email để hoàn tất.</p>
+<a href="{{mailto}}" style="font-size: 15px; font-weight: 700;">Chưa thấy ứng dụng email mở? Bấm vào đây để mở lại thư</a>
+<p style="margin: 0; font-size: 14px; color: #6A766D;">Hoặc gửi thủ công tới caosu@dakruco.com, điện thoại 0262 3865 015.</p>
+<button type="button" onClick="{{reset}}" style="margin-top: 8px; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">Soạn yêu cầu khác</button>
 </div>
 </sc-if>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
 <h2 style="margin: 0; font-family: 'Noto Serif', serif; font-size: 32px;">Gửi yêu cầu</h2>
-<form style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 18px;">
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-ten" style="font-size: 14px; font-weight: 600;">Họ và tên</label><input id="lh-ten" type="text" placeholder="Nguyễn Văn A" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-cty" style="font-size: 14px; font-weight: 600;">Công ty</label><input id="lh-cty" type="text" placeholder="Tên doanh nghiệp" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-email" style="font-size: 14px; font-weight: 600;">Email</label><input id="lh-email" type="email" placeholder="ten@congty.com" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-sdt" style="font-size: 14px; font-weight: 600;">Điện thoại</label><input id="lh-sdt" type="tel" placeholder="0900 000 000" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8;"></div>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nhucau" style="font-size: 14px; font-weight: 600;">Nhu cầu</label>
-<select id="lh-nhucau" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A;">
-<option>Báo giá cao su khối SVR</option><option>Báo giá mủ ly tâm Latex HA / LA</option><option>Chỉ thun cao su</option><option>Gỗ cao su</option><option>Chuối Cavendish, chanh dây</option><option>Đặt phòng, hội nghị tại khách sạn</option><option>Quan hệ cổ đông</option><option>Khác</option>
-</select></div>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nd" style="font-size: 14px; font-weight: 600;">Nội dung</label><textarea id="lh-nd" rows="5" placeholder="Chủng loại, số lượng, thị trường giao hàng…" style="border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 14px 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; resize: vertical;"></textarea></div>
+<sc-if value="{{rfq}}" hint-placeholder-val="{{ false }}"><p style="margin: 14px 0 0; display: inline-block; background: #EEF4F0; color: #064E32; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700;">Yêu cầu báo giá cho {{rfq}}</p></sc-if>
+<form novalidate style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 18px;">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-ten" style="font-size: 14px; font-weight: 600;">Họ và tên <span aria-hidden="true" style="color: #A33A2E;">*</span></label><input id="lh-ten" type="text" autocomplete="name" value="{{f.ten}}" onInput="{{on.ten}}" placeholder="Nguyễn Văn A" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-cty" style="font-size: 14px; font-weight: 600;">Công ty</label><input id="lh-cty" type="text" autocomplete="organization" value="{{f.cty}}" onInput="{{on.cty}}" placeholder="Tên doanh nghiệp" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-email" style="font-size: 14px; font-weight: 600;">Email <span aria-hidden="true" style="color: #A33A2E;">*</span></label><input id="lh-email" type="text" inputmode="email" autocomplete="email" spellcheck="false" value="{{f.email}}" onInput="{{on.email}}" placeholder="ten@congty.com" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px;"><label for="lh-sdt" style="font-size: 14px; font-weight: 600;">Điện thoại</label><input id="lh-sdt" type="tel" autocomplete="tel" value="{{f.sdt}}" onInput="{{on.sdt}}" placeholder="0900 000 000" style="min-height: 50px; border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; color: #13201A; width: 100%;"></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px;"><span id="lh-need-l" style="font-size: 14px; font-weight: 600;">Nhu cầu</span>
+<div role="radiogroup" aria-labelledby="lh-need-l" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{needs}}" as="o" hint-placeholder-count="8"><button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for>
+</div></div>
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px;"><label for="lh-nd" style="font-size: 14px; font-weight: 600;">Nội dung <span aria-hidden="true" style="color: #A33A2E;">*</span></label><textarea id="lh-nd" rows="6" onInput="{{on.nd}}" placeholder="Chủng loại, số lượng, thị trường giao hàng…" style="border: 1.5px solid #C3D3CA; border-radius: 12px; padding: 14px 16px; font-family: inherit; font-size: 16px; background: #F7FAF8; resize: vertical; width: 100%;">{{f.nd}}</textarea></div>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="flex: 1 1 100%; margin: 0; background: #FBECE8; color: #8A2A1E; border-radius: 10px; padding: 12px 16px; font-size: 15px; font-weight: 600;">{{err}}</p></sc-if>
 <div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-<span style="font-size: 14px; color: #6A766D;">Thông tin chỉ dùng để phản hồi yêu cầu của bạn.</span>
+<span style="font-size: 14px; color: #6A766D;">Thông tin chỉ dùng để phản hồi yêu cầu của bạn. * bắt buộc</span>
 <button type="button" onClick="{{send}}" style="min-height: 52px; padding: 0 30px; border: none; border-radius: 6px; background: #0B6B43; color: #F7FAF8; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;">Gửi yêu cầu</button>
 </div>
 </form>
@@ -87,8 +91,37 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
 class Component extends DCLogic {
 renderVals() {
-const sent = !!(this.state && this.state.sent);
-return { sent, notSent: !sent, send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) };
+const st = this.state || {};
+if (this._pf === undefined) {
+  this._pf = null;
+  try { const raw = window.sessionStorage.getItem('dk-rfq'); if (raw) { this._pf = JSON.parse(raw); window.sessionStorage.removeItem('dk-rfq'); } } catch (e) { this._pf = null; }
+}
+const pf = this._pf;
+const opts = ["Báo giá cao su khối SVR", "Báo giá mủ ly tâm Latex HA / LA", "Chỉ thun cao su", "Gỗ cao su", "Chuối Cavendish, chanh dây", "Đặt phòng, hội nghị tại khách sạn", "Quan hệ cổ đông", "Khác"];
+const f0 = { ten: '', cty: '', email: '', sdt: '', nd: pf && pf.code ? "Sản phẩm: {c}\nSố lượng (tấn): \nCảng đến / điều kiện giao hàng: \nThời gian giao hàng mong muốn: ".replace('{c}', pf.code) : '' };
+const f = Object.assign({}, f0, st.f || {});
+const need = st.need != null ? st.need : (pf && /latex/i.test(pf.code || '') ? 1 : 0);
+const keep = k => e => { const v = e && e.target ? e.target.value : String(e || ''); this.setState(s => ({ err: "", f: Object.assign({}, f0, s.f || {}, { [k]: v }) })); };
+const chip = 'min-height: 44px; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ';
+const L = ["Họ và tên", "Công ty", "Email", "Điện thoại", "Nhu cầu", "Nội dung"];
+const mail = () => {
+  const body = [L[0] + ': ' + f.ten, L[1] + ': ' + (f.cty || '-'), L[2] + ': ' + f.email, L[3] + ': ' + (f.sdt || '-'), L[4] + ': ' + opts[need], '', L[5] + ':', f.nd].join('\n');
+  return 'mailto:caosu@dakruco.com?subject=' + encodeURIComponent("[Website] " + opts[need] + ' – ' + (f.cty || f.ten)) + '&body=' + encodeURIComponent(body);
+};
+const sent = !!st.sent;
+return {
+f, sent, notSent: !sent, err: st.err || '', rfq: pf && pf.code ? pf.code : '', mailto: st.mailto || '#',
+on: { ten: keep('ten'), cty: keep('cty'), email: keep('email'), sdt: keep('sdt'), nd: keep('nd') },
+needs: opts.map((label, i) => ({ label, on: i === need ? 'true' : 'false', pick: () => this.setState({ need: i }), style: chip + (i === need ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #FFFFFF; color: #13201A; border: 2px solid #C3D3CA;') })),
+send: () => {
+  const err = !f.ten.trim() ? "Vui lòng nhập họ và tên." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()) ? "Vui lòng nhập email hợp lệ (ví dụ ten@congty.com)." : !f.nd.trim() ? "Vui lòng nhập nội dung yêu cầu." : '';
+  if (err) { this.setState({ err }); return; }
+  const url = mail();
+  this.setState({ sent: true, err: '', mailto: url });
+  try { window.location.href = url; } catch (e) {}
+},
+reset: () => { this._pf = null; this.setState({ sent: false, err: '', f: null, need: null, mailto: '' }); }
+};
 }
 }
 </script>

@@ -49,11 +49,11 @@
 </div>
 <div style="margin-top: 24px; display: flex; flex-direction: column; border-top: 1px solid #DCE7E0;">
 <sc-for list="{{docs}}" as="d" hint-placeholder-count="8">
-<a href="#" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
+<a href="{{d.href}}" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 4px; border-bottom: 1px solid #DCE7E0; color: #13201A; text-decoration: none;">
 <span style="flex: 0 0 104px; font-size: 14px; font-weight: 600; color: #6A766D;">{{d.date}}</span>
 <span style="flex: 1 1 360px; font-size: 16px; font-weight: 600; line-height: 1.5;">{{d.title}}</span>
 <span style="background: #EEF4F0; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: #064E32;">{{d.cat}}</span>
-<span style="font-size: 13px; font-weight: 700; color: #0B6B43;">PDF ↓</span>
+<span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{d.kind}}</span>
 </a>
 </sc-for>
 </div>
@@ -65,7 +65,7 @@
 <span style="background: #EEF4F0; color: #064E32; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;">Live</span>
 </div>
 <div style="margin: 18px 26px; height: 150px; border: 1.5px dashed #C3D3CA; border-radius: 12px; background: repeating-linear-gradient(135deg, #F7FAF8 0 10px, #EEF4F0 10px 20px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: 14px; line-height: 1.55; color: #4A5A50;">DRG quote and chart<br>embedded from FPTS EzIR at launch</div>
-<div style="padding: 0 26px 22px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 700;"><a href="#" style="text-decoration: none;">Price history →</a><a href="#" style="text-decoration: none;">Major shareholders →</a></div>
+<div style="padding: 0 26px 22px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 700;"><a href="https://www.dakruco.com/index.php/shareholder" target="_blank" rel="noopener" style="text-decoration: none;">Price history →</a><a href="https://www.dakruco.com/index.php/shareholder" target="_blank" rel="noopener" style="text-decoration: none;">Major shareholders →</a></div>
 </div>
 <div style="background: #0A3D2A; color: #F7FAF8; border-radius: 22px; padding: 30px;">
 <h3 style="margin: 0; font-size: 20px; font-weight: 700;">Corporate governance</h3>
@@ -90,19 +90,19 @@
 class Component extends DCLogic {
 renderVals() {
 const all = [
-{ date: '07/12/2026', cat: 'Notices', title: 'Notice of record date for securities holders to exercise rights' },
-{ date: '02/12/2026', cat: 'Notices', title: 'Notice of record date for written shareholder consultation' },
-{ date: '02/12/2026', cat: 'Resolutions', title: '26th Board resolution of 2026, term II (2023–2028)' },
-{ date: '30/10/2026', cat: 'Resolutions', title: '25th Board resolution of 2026, term II (2023–2028)' },
-{ date: '30/10/2026', cat: 'Resolutions', title: 'Decision issuing the internal audit regulations' },
-{ date: '28/10/2026', cat: 'Financial', title: 'Consolidated financial statements Q3/2026' },
-{ date: '28/10/2026', cat: 'Financial', title: 'Separate financial statements Q3/2026' },
-{ date: '21/10/2026', cat: 'Notices', title: 'Notice of amendment to the business registration certificate' },
-{ date: '30/01/2020', cat: 'Archive 2018–2019', title: 'Consolidated financial statements Q4/2019' },
-{ date: '10/07/2019', cat: 'Archive 2018–2019', title: 'Notice No. 15/CT-HDQT on signing the 2019 financial statement audit contract' },
-{ date: '01/07/2019', cat: 'Archive 2018–2019', title: 'Notice closing the shareholder list for registration with the Vietnam Securities Depository' },
-{ date: '07/05/2019', cat: 'Archive 2018–2019', title: 'Minutes and resolution of the 2019 Annual General Meeting' },
-{ date: '16/04/2019', cat: 'Archive 2018–2019', title: '2019 Annual General Meeting documents' }
+{ date: '07/12/2026', cat: 'Notices', title: 'Notice of record date for securities holders to exercise rights', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '02/12/2026', cat: 'Notices', title: 'Notice of record date for written shareholder consultation', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '02/12/2026', cat: 'Resolutions', title: '26th Board resolution of 2026, term II (2023–2028)', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '30/10/2026', cat: 'Resolutions', title: '25th Board resolution of 2026, term II (2023–2028)', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '30/10/2026', cat: 'Resolutions', title: 'Decision issuing the internal audit regulations', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '28/10/2026', cat: 'Financial', title: 'Consolidated financial statements Q3/2026', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '28/10/2026', cat: 'Financial', title: 'Separate financial statements Q3/2026', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '21/10/2026', cat: 'Notices', title: 'Notice of amendment to the business registration certificate', href: 'https://www.dakruco.com/index.php/shareholder', kind: 'View ↗' },
+{ date: '30/01/2020', cat: 'Archive 2018–2019', title: 'Consolidated financial statements Q4/2019', href: 'https://www.dakruco.com/images/demo/DRG/2020/NEWS/DRG_DAKRUCO_BCTC-QUY4-2019-hopnhat-end.pdf', kind: 'PDF ↓' },
+{ date: '10/07/2019', cat: 'Archive 2018–2019', title: 'Notice No. 15/CT-HDQT on signing the 2019 financial statement audit contract', href: 'https://www.dakruco.com/images/demo/DRG/2019/NGHIQUYET/DRG_CV15HDQT.pdf', kind: 'PDF ↓' },
+{ date: '01/07/2019', cat: 'Archive 2018–2019', title: 'Notice closing the shareholder list for registration with the Vietnam Securities Depository', href: 'https://www.dakruco.com/images/demo/DRG/2019/NGHIQUYET/DRG_DAKRUCO_chotdscdluuky_TB218.pdf', kind: 'PDF ↓' },
+{ date: '07/05/2019', cat: 'Archive 2018–2019', title: 'Minutes and resolution of the 2019 Annual General Meeting', href: 'https://www.dakruco.com/images/demo/DRG/2019/NGHIQUYET/DAKRUCO_DHDCD2019/15_DRG_DAKRUCO_DHDCD_BB_2019_2.pdf', kind: 'PDF ↓' },
+{ date: '16/04/2019', cat: 'Archive 2018–2019', title: '2019 Annual General Meeting documents', href: 'https://www.dakruco.com/index.php/shareholder/congbothongtin/item/379-190416-dhdcd01', kind: 'View ↗' }
 ];
 const cats = [['Latest', 'new'], ['Financial', 'Financial'], ['Resolutions', 'Resolutions'], ['Notices', 'Notices'], ['Archive 2018–2019', 'Archive 2018–2019']];
 const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;

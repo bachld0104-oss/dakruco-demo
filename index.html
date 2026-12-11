@@ -26,7 +26,7 @@ html,body{margin:0;background:#F7FAF8}
 #app input,#app select,#app textarea{max-width:100%}
 #app h1{font-size:clamp(32px,9vw,56px)!important;line-height:1.12!important}
 #app h2{font-size:clamp(26px,7vw,42px)!important}
-#app [style*="padding: 40px"],#app [style*="padding: 44px 48px"]{padding:24px 18px!important}
+#app [style*="padding: 40px"],#app [style*="padding: 44px"],#app [style*="padding: 36px 40px"]{padding:24px 18px!important}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -37,7 +37,7 @@ html,body{margin:0;background:#F7FAF8}
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
-const BUILD = '20261211-2';
+const BUILD = '20261211-3';
 const PAGES = ['TrangChu','GioiThieu','SanPham','BenVung','CoDong','TinTuc','LienHe','ChiTietSanPham','ThanhVien','TimKiem'];
 const ALL = new Set(PAGES.concat(PAGES.map(p => p + 'EN')));
 const app = document.getElementById('app');

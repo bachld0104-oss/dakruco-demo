@@ -61,7 +61,7 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px;">
 <sc-for list="{{sectors}}" as="c" hint-placeholder-count="6">
-<a href="SanPhamEN.dc.html" style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
+<a href="{{c.href}}" style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
 <img src="{{c.img}}" alt="{{c.alt}}" style="{{c.imgStyle}}">
 <div style="padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px;">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">{{c.num}}</div>
@@ -141,12 +141,12 @@ stats: [
 { value: '3 countries', label: 'Vietnam, Laos, Cambodia' }
 ],
 sectors: [
-{ num: '01', title: 'Natural rubber', desc: 'SVR 3L, 5, 10, 20, CV50, CV60, L and centrifuged latex HA, LA.', img: 'img/mu-cao-su.jpg', alt: 'Illustration: rubber tapping', imgStyle: img },
-{ num: '02', title: 'Rubber thread', desc: 'White and black rubber thread from member unit Dakruthread.', img: 'img/chi-thun.jpg', alt: 'Illustration: thread spools', imgStyle: img },
-{ num: '03', title: 'Rubberwood', desc: 'Furniture from end-of-cycle plantation wood, FSC CoC certified.', img: 'img/go.jpg', alt: 'Illustration: rubberwood boards', imgStyle: img },
-{ num: '04', title: 'High-tech produce', desc: 'Cavendish bananas and passion fruit to VietGAP and GlobalGAP.', img: 'img/chuoi.jpg', alt: 'Illustration: bananas and passion fruit', imgStyle: img },
-{ num: '05', title: 'Hotels & restaurants', desc: 'Four-star hotels and restaurants in Buon Ma Thuot.', img: 'img/khach-san.jpg', alt: 'Illustration: hotel at dusk', imgStyle: img },
-{ num: '06', title: 'Investment & expansion', desc: 'Dakmoruco in Cambodia, Dak Lao Ruco in Laos, intercropped coffee.', img: 'img/vuon-cao-su.jpg', alt: 'Illustration: rubber plantation', imgStyle: img + 'object-position: 50% 70%;' }
+{ num: '01', href: 'SanPhamEN.dc.html#cao-su', title: 'Natural rubber', desc: 'SVR 3L, 5, 10, 20, CV50, CV60, L and centrifuged latex HA, LA.', img: 'img/mu-cao-su.jpg', alt: 'Illustration: rubber tapping', imgStyle: img },
+{ num: '02', href: 'SanPhamEN.dc.html#chi-thun', title: 'Rubber thread', desc: 'White and black rubber thread from member unit Dakruthread.', img: 'img/chi-thun.jpg', alt: 'Illustration: thread spools', imgStyle: img },
+{ num: '03', href: 'SanPhamEN.dc.html#go', title: 'Rubberwood', desc: 'Furniture from end-of-cycle plantation wood, FSC CoC certified.', img: 'img/go.jpg', alt: 'Illustration: rubberwood boards', imgStyle: img },
+{ num: '04', href: 'SanPhamEN.dc.html#nong-san', title: 'High-tech produce', desc: 'Cavendish bananas and passion fruit to VietGAP and GlobalGAP.', img: 'img/chuoi.jpg', alt: 'Illustration: bananas and passion fruit', imgStyle: img },
+{ num: '05', href: 'SanPhamEN.dc.html#khach-san', title: 'Hotels & restaurants', desc: 'Four-star hotels and restaurants in Buon Ma Thuot.', img: 'img/khach-san.jpg', alt: 'Illustration: hotel at dusk', imgStyle: img },
+{ num: '06', href: 'ThanhVienEN.dc.html', title: 'Investment & expansion', desc: 'Dakmoruco in Cambodia, Dak Lao Ruco in Laos, intercropped coffee.', img: 'img/vuon-cao-su.jpg', alt: 'Illustration: rubber plantation', imgStyle: img + 'object-position: 50% 70%;' }
 ],
 news: [
 { cat: "Tenders", date: "10/12/2026", href: "https://www.dakruco.com/index.php/tintuc/sukien/item/1774-thu-moi-tham-gia-chao-gia-lan-2-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", img: "img/thong-bao.jpg", title: "Invitation to bid (round 2): end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation" },

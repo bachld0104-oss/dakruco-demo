@@ -61,7 +61,7 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px;">
 <sc-for list="{{sectors}}" as="c" hint-placeholder-count="6">
-<a href="SanPham.dc.html" style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
+<a href="{{c.href}}" style="flex: 1 1 340px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
 <img src="{{c.img}}" alt="{{c.alt}}" style="{{c.imgStyle}}">
 <div style="padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 10px;">
 <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: #0B6B43;">{{c.num}}</div>
@@ -141,12 +141,12 @@ stats: [
 { value: '3 quốc gia', label: 'Việt Nam, Lào, Campuchia' }
 ],
 sectors: [
-{ num: '01', title: 'Cao su thiên nhiên', desc: 'SVR 3L, 5, 10, 20, CV50, CV60, L và mủ ly tâm Latex HA, LA.', img: 'img/mu-cao-su.jpg', alt: 'Minh họa cạo mủ cao su', imgStyle: img },
-{ num: '02', title: 'Chỉ thun cao su', desc: 'Chỉ sợi cao su trắng và đen của đơn vị thành viên Dakruthread.', img: 'img/chi-thun.jpg', alt: 'Minh họa cuộn chỉ thun', imgStyle: img },
-{ num: '03', title: 'Gỗ cao su', desc: 'Đồ gỗ nội thất từ gỗ vườn cây thanh lý, chứng nhận FSC CoC.', img: 'img/go.jpg', alt: 'Minh họa ván gỗ cao su', imgStyle: img },
-{ num: '04', title: 'Nông sản công nghệ cao', desc: 'Chuối Cavendish, chanh dây theo VietGAP, GlobalGAP.', img: 'img/chuoi.jpg', alt: 'Minh họa chuối và chanh dây', imgStyle: img },
-{ num: '05', title: 'Khách sạn & nhà hàng', desc: 'Hệ thống khách sạn, nhà hàng tiêu chuẩn 4 sao tại Buôn Ma Thuột.', img: 'img/khach-san.jpg', alt: 'Minh họa khách sạn lúc hoàng hôn', imgStyle: img },
-{ num: '06', title: 'Đầu tư & mở rộng', desc: 'Dakmoruco tại Campuchia, Dak Lao Ruco tại Lào, cà phê xen canh.', img: 'img/vuon-cao-su.jpg', alt: 'Minh họa vườn cao su', imgStyle: img + 'object-position: 50% 70%;' }
+{ num: '01', href: 'SanPham.dc.html#cao-su', title: 'Cao su thiên nhiên', desc: 'SVR 3L, 5, 10, 20, CV50, CV60, L và mủ ly tâm Latex HA, LA.', img: 'img/mu-cao-su.jpg', alt: 'Minh họa cạo mủ cao su', imgStyle: img },
+{ num: '02', href: 'SanPham.dc.html#chi-thun', title: 'Chỉ thun cao su', desc: 'Chỉ sợi cao su trắng và đen của đơn vị thành viên Dakruthread.', img: 'img/chi-thun.jpg', alt: 'Minh họa cuộn chỉ thun', imgStyle: img },
+{ num: '03', href: 'SanPham.dc.html#go', title: 'Gỗ cao su', desc: 'Đồ gỗ nội thất từ gỗ vườn cây thanh lý, chứng nhận FSC CoC.', img: 'img/go.jpg', alt: 'Minh họa ván gỗ cao su', imgStyle: img },
+{ num: '04', href: 'SanPham.dc.html#nong-san', title: 'Nông sản công nghệ cao', desc: 'Chuối Cavendish, chanh dây theo VietGAP, GlobalGAP.', img: 'img/chuoi.jpg', alt: 'Minh họa chuối và chanh dây', imgStyle: img },
+{ num: '05', href: 'SanPham.dc.html#khach-san', title: 'Khách sạn & nhà hàng', desc: 'Hệ thống khách sạn, nhà hàng tiêu chuẩn 4 sao tại Buôn Ma Thuột.', img: 'img/khach-san.jpg', alt: 'Minh họa khách sạn lúc hoàng hôn', imgStyle: img },
+{ num: '06', href: 'ThanhVien.dc.html', title: 'Đầu tư & mở rộng', desc: 'Dakmoruco tại Campuchia, Dak Lao Ruco tại Lào, cà phê xen canh.', img: 'img/vuon-cao-su.jpg', alt: 'Minh họa vườn cao su', imgStyle: img + 'object-position: 50% 70%;' }
 ],
 news: [
 { cat: "Mời thầu", date: "10/12/2026", href: "https://www.dakruco.com/index.php/tintuc/sukien/item/1774-thu-moi-tham-gia-chao-gia-lan-2-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", img: "img/thong-bao.jpg", title: "Thư mời chào giá (lần 2): mua cây cao su thanh lý 03 ha tại Nông trường Cư M’gar" },
