@@ -93,9 +93,9 @@
 </div>
 <div style="margin-top: 20px; display: flex; flex-direction: column; border-top: 1px solid #DCE7E0;">
 <sc-for list="{{news}}" as="n" hint-placeholder-count="3">
-<a href="TinTucEN.dc.html" style="padding: 20px 0; border-bottom: 1px solid #DCE7E0; display: flex; flex-direction: column; gap: 6px; color: #13201A; text-decoration: none;">
-<span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{n.cat}} · {{n.date}}</span>
-<span style="font-size: 18px; font-weight: 600; line-height: 1.45;">{{n.title}}</span>
+<a href="{{n.href}}" style="padding: 18px 0; border-bottom: 1px solid #DCE7E0; display: flex; gap: 18px; align-items: center; color: #13201A; text-decoration: none;">
+<img src="{{n.img}}" alt="" loading="lazy" style="flex: 0 0 120px; width: 120px; height: 90px; object-fit: cover; border-radius: 10px; background: #EEF4F0;">
+<span style="display: flex; flex-direction: column; gap: 6px; min-width: 0;"><span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{n.cat}} · {{n.date}}</span><span style="font-size: 17px; font-weight: 600; line-height: 1.45;">{{n.title}}</span></span>
 </a>
 </sc-for>
 </div>
@@ -149,9 +149,9 @@ sectors: [
 { num: '06', title: 'Investment & expansion', desc: 'Dakmoruco in Cambodia, Dak Lao Ruco in Laos, intercropped coffee.', img: 'img/vuon-cao-su.jpg', alt: 'Illustration: rubber plantation', imgStyle: img + 'object-position: 50% 70%;' }
 ],
 news: [
-{ cat: 'Events', date: '04/12/2026', title: 'Dakmoruco marks 20 years of growth in Mondulkiri' },
-{ cat: 'Invitation to bid', date: '12/2026', title: 'Purchase of end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation (round 2)' },
-{ cat: 'Request for quotation', date: '12/2026', title: 'Plantation maintenance supplies for 2027' }
+{ cat: "Tenders", date: "10/12/2026", href: "https://www.dakruco.com/index.php/tintuc/sukien/item/1774-thu-moi-tham-gia-chao-gia-lan-2-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", img: "img/thong-bao.jpg", title: "Invitation to bid (round 2): end-of-cycle rubber trees on 3 ha at Cu M’gar Plantation" },
+{ cat: "Events", date: "06/12/2026", href: "https://www.dakruco.com/index.php/tintuc/sukien/item/1773-dakmoruco-danh-dau-chang-duong-20-nam-phat-trien-tai-mondulkiri", img: "img/tin-1773.jpg", title: "Dakmoruco marks 20 years of growth in Mondulkiri" },
+{ cat: "Events", date: "02/12/2026", href: "https://www.dakruco.com/index.php/tintuc/sukien/item/1772-dakruco-khen-thuong-hai-don-vi-hoan-thanh-vuot-ke-hoach-nam-2026", img: "img/tin-1772.jpg", title: "Dakruco rewards two units for beating their 2026 plan early" }
 ],
 docs: [
 { title: 'Notice of record date for exercising rights', date: '07/12/2026' },

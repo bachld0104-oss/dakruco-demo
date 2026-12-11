@@ -19,25 +19,26 @@
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 64px;">
-<a href="#" style="display: flex; flex-wrap: wrap; background: #0A3D2A; color: #F7FAF8; border-radius: 26px; overflow: hidden; text-decoration: none;">
-<div style="flex: 1 1 560px; min-height: 360px; position: relative;"><img src="img/vuon-cao-su.jpg" alt="Ảnh vườn cao su" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
+<a href="https://www.dakruco.com/index.php/tintuc/sukien/item/1773-dakmoruco-danh-dau-chang-duong-20-nam-phat-trien-tai-mondulkiri" style="display: flex; flex-wrap: wrap; background: #0A3D2A; color: #F7FAF8; border-radius: 26px; overflow: hidden; text-decoration: none;">
+<div style="flex: 1 1 560px; min-height: 360px; position: relative;"><img src="img/tin-1773.jpg" alt="Lễ kỷ niệm 20 năm Dakmoruco tại Mondulkiri" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"></div>
 <div style="flex: 1 1 420px; padding: 44px; display: flex; flex-direction: column; gap: 16px; justify-content: center;">
 <span style="align-self: flex-start; background: #C3E27D; color: #13201A; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700;">Sự kiện nổi bật · 04/12/2026</span>
 <span style="font-family: 'Noto Serif', serif; font-size: 36px; font-weight: 800; line-height: 1.18;">Dakmoruco đánh dấu chặng đường 20 năm phát triển tại Mondulkiri</span>
-<span style="font-size: 16px; line-height: 1.7; color: #DCE4DD;">Tại tỉnh Mondulkiri, Vương quốc Campuchia, Công ty TNHH Phát triển Cao su Đắk Lắk – Mondulkiri (Dakmoruco) tổ chức lễ kỷ niệm 20 năm hình thành và phát triển.</span>
-<span style="font-weight: 700; color: #C3E27D; font-size: 16px;">Đọc tiếp →</span>
+<span style="font-size: 16px; line-height: 1.7; color: #DCE4DD;">Ngày 04/12/2026, tại tỉnh Mondulkiri (Campuchia), Dakmoruco tổ chức lễ kỷ niệm 20 năm thành lập. Năm 2026, đơn vị ước khai thác 3.450 tấn, doanh thu hơn 6,95 triệu USD.</span>
+<span style="font-weight: 700; color: #C3E27D; font-size: 16px;">Đọc bài trên dakruco.com ↗</span>
 </div>
 </a>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 72px;">
 <div role="tablist" aria-label="Chuyên mục" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid #DCE7E0;">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button type="button" role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px;">
 <sc-for list="{{items}}" as="n" hint-placeholder-count="6">
-<a href="#" style="flex: 1 1 340px; max-width: 376px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
-<div style="{{n.tile}}"><span style="font-family: 'Noto Serif', serif; font-size: 24px; font-weight: 800;">{{n.cat}}</span><span aria-hidden="true" style="font-size: 30px; line-height: 1;">{{n.badge}}</span></div>
+<a href="{{n.href}}" style="flex: 1 1 340px; max-width: 376px; background: #FFFFFF; border: 1px solid #DCE7E0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; color: #13201A; text-decoration: none;">
+<sc-if value="{{n.img}}" hint-placeholder-val="{{ true }}"><div style="position: relative; aspect-ratio: 4 / 3; background: #EEF4F0;"><img src="{{n.img}}" alt="{{n.title}}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"><span style="position: absolute; left: 14px; top: 14px; background: #F7FAF8; color: #0A3D2A; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;">{{n.catLabel}}</span></div></sc-if>
+<sc-if value="{{n.noImg}}" hint-placeholder-val="{{ false }}"><div style="{{n.tile}}"><span style="font-family: 'Noto Serif', serif; font-size: 24px; font-weight: 800;">{{n.catLabel}}</span><span aria-hidden="true" style="font-size: 30px; line-height: 1;">{{n.badge}}</span></div></sc-if>
 <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
 <span style="font-size: 13px; font-weight: 700; color: #0B6B43;">{{n.date}}</span>
 <span style="font-size: 18px; font-weight: 700; line-height: 1.45;">{{n.title}}</span>
@@ -50,6 +51,7 @@
 <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: center; margin-top: 32px;"><button type="button" onClick="{{showMore}}" style="min-height: 48px; padding: 0 26px; border-radius: 6px; border: 2px solid #0A3D2A; background: #FFFFFF; color: #0A3D2A; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;">{{moreLabel}}</button></div>
 </sc-if>
+<p style="margin: 28px 0 0; font-size: 13px; color: #6A766D;">Tiêu đề, ngày đăng và ảnh lấy từ mục Tin tức trên dakruco.com; bấm vào tin để mở bài gốc.</p>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px;">
@@ -72,38 +74,39 @@
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
 class Component extends DCLogic {
 renderVals() {
-const tile = 'height: 150px; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px 24px; box-sizing: border-box; ';
+const tile = 'aspect-ratio: 4 / 3; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px 24px; box-sizing: border-box; ';
 const look = {
-'Sự kiện': tile + 'background: #0A3D2A; color: #F7FAF8;',
-'Mời thầu': tile + 'background: #0B6B43; color: #F7FAF8;',
-'Thị trường': tile + 'background: #EEF4F0; color: #0A3D2A;',
-'Đảng & đoàn thể': tile + 'background: #7A2E2A; color: #FFF6EE;',
-'Cộng đồng': tile + 'background: #C3E27D; color: #13201A;',
-'Video': tile + 'background: #13201A; color: #F7FAF8;'
+event: tile + 'background: #0A3D2A; color: #F7FAF8;',
+tender: tile + 'background: #0B6B43; color: #F7FAF8;',
+market: tile + 'background: #EEF4F0; color: #0A3D2A;',
+party: tile + 'background: #7A2E2A; color: #FFF6EE;',
+video: tile + 'background: #13201A; color: #F7FAF8;'
 };
+const catLabel = {"event": "Sự kiện", "tender": "Mời thầu", "market": "Thị trường", "party": "Đảng & đoàn thể", "video": "Video"};
 const all = [
-{ cat: 'Sự kiện', date: '04/12/2026', title: 'Dakmoruco đánh dấu chặng đường 20 năm phát triển tại Mondulkiri' },
-{ cat: 'Mời thầu', date: 'Tháng 12/2026', title: 'Thư mời tham gia chào giá (lần 2): mua cây cao su thanh lý trên diện tích 03 ha tại Nông trường Cư M’gar' },
-{ cat: 'Mời thầu', date: 'Tháng 12/2026', title: 'Thư mời báo giá: vật tư chăm sóc vườn cây cao su năm 2027' },
-{ cat: 'Sự kiện', date: '2026', title: 'Dakruco khen thưởng hai đơn vị hoàn thành vượt kế hoạch năm 2026' },
-{ cat: 'Video', date: '21/06/2023', title: 'Họp Đại hội cổ đông Công ty Cổ phần Cao su Đắk Lắk', src: 'Nguồn: DRT.VN' },
-{ cat: 'Đảng & đoàn thể', date: '20/10/2026', title: 'Kỷ niệm Ngày Phụ nữ Việt Nam 20/10' },
-{ cat: 'Thị trường', date: '18/11/2026', title: 'Giá cao su đồng loạt đi xuống theo giá dầu' },
-{ cat: 'Mời thầu', date: 'Tháng 11/2026', title: 'Thư mời tham gia chào giá: mua cây cao su thanh lý trên diện tích 03 ha tại Nông trường Cư M’gar' },
-{ cat: 'Mời thầu', date: '2026', title: 'Quyết định phê duyệt kết quả lựa chọn nhà thầu cung cấp chén hứng mủ (0,75 lít)' },
-{ cat: 'Mời thầu', date: '2026', title: 'Quyết định phê duyệt kết quả lựa chọn nhà thầu cung cấp pallet nhựa' },
-{ cat: 'Sự kiện', date: '05/10/2026', title: 'Đoàn đại biểu tỉnh Champasak (Lào) thăm và làm việc với Dakruco' },
-{ cat: 'Sự kiện', date: '02/10/2026', title: 'Dakruco hoàn thành kế hoạch 9 tháng, tăng tốc về đích quý IV' },
-{ cat: 'Thị trường', date: '30/06/2026', title: 'Giá cao su Nhật Bản tăng nhẹ nhờ giá dầu' },
-{ cat: 'Thị trường', date: '26/06/2026', title: 'Giá cao su thế giới biến động trái chiều' },
-{ cat: 'Thị trường', date: '25/06/2026', title: 'Giá cao su trên sàn SHFE và SGX giảm mạnh' },
-{ cat: 'Cộng đồng', date: '19/08/2024', title: 'Trao tặng “Ngôi nhà nhân ái” năm 2024' },
-{ cat: 'Đảng & đoàn thể', date: '10/07/2024', title: 'Hội nghị quán triệt Quy định 144 và Chỉ thị 35 của Bộ Chính trị' },
-{ cat: 'Cộng đồng', date: '08/07/2024', title: 'Chiến dịch tình nguyện “Kì nghỉ hồng” tại Dakmoruco' },
-{ cat: 'Video', date: '21/06/2022', title: 'Phát triển cao su đạt chứng chỉ rừng bền vững giúp nâng giá trị xuất khẩu', src: 'Nguồn: VTV' },
-{ cat: 'Video', date: '23/05/2022', title: 'Gặp mặt công nhân viên chức, người lao động nhân Tháng Công nhân 2022', src: 'Nguồn: DRT Đắk Lắk' }
+{"cat": "tender", "date": "10/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1774-thu-moi-tham-gia-chao-gia-lan-2-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", "img": "img/thong-bao.jpg", "title": "Thư mời tham gia chào giá (lần 2): Mua cây cao su thanh lý trên diện tích 03 ha tại Nông trường Cư M’gar để thực hiện Đề án 104", "src": ""},
+{"cat": "tender", "date": "08/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1771-thu-moi-bao-gia-vat-tu-cham-soc-vuon-cay-cao-su-nam-2027", "img": "", "title": "Thư mời báo giá: Vật tư chăm sóc vườn cây cao su năm 2027", "src": ""},
+{"cat": "event", "date": "06/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1773-dakmoruco-danh-dau-chang-duong-20-nam-phat-trien-tai-mondulkiri", "img": "img/tin-1773.jpg", "title": "Dakmoruco đánh dấu chặng đường 20 năm phát triển tại Mondulkiri", "src": ""},
+{"cat": "event", "date": "02/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1772-dakruco-khen-thuong-hai-don-vi-hoan-thanh-vuot-ke-hoach-nam-2026", "img": "img/tin-1772.jpg", "title": "Dakruco khen thưởng hai đơn vị hoàn thành vượt kế hoạch năm 2026", "src": ""},
+{"cat": "tender", "date": "02/12/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1769-thu-moi-tham-gia-chao-gia-mua-cay-cao-su-thanh-ly-tren-dien-tich-03-ha-tai-nong-truong-cu-m-gar-de-thuc-hien-de-an-104", "img": "img/thong-bao.jpg", "title": "Thư mời tham gia chào giá: Mua cây cao su thanh lý trên diện tích 03 ha tại Nông trường Cư M’gar để thực hiện Đề án 104", "src": ""},
+{"cat": "tender", "date": "30/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1770-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-chen-hung-mu-0-75-lit", "img": "", "title": "Quyết định phê duyệt kết quả lựa chọn nhà thầu cung cấp chén hứng mủ (0,75 lít)", "src": ""},
+{"cat": "market", "date": "18/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/thitruong/item/1766-https-vietnambiz-vn-gia-cao-su-hom-nay-1811-dong-loat-di-xuong-theo-gia-dau-20261117234959589-htm", "img": "", "title": "Giá cao su hôm nay 18/11: Đồng loạt đi xuống theo giá dầu", "src": "Nguồn: Doanh Nghiệp & Kinh Doanh"},
+{"cat": "tender", "date": "18/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1767-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-pallet-nhua", "img": "", "title": "Quyết định phê duyệt kết quả lựa chọn nhà thầu cung cấp pallet nhựa", "src": ""},
+{"cat": "tender", "date": "05/11/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1765-quyet-dinh-ve-viec-phe-duyet-ket-qua-lua-chon-nha-thau-cung-cap-phan-lan-nung-chay-cham-soc-vuon-sau-rieng-tai-nt-cu-bao", "img": "", "title": "Quyết định phê duyệt kết quả lựa chọn nhà thầu cung cấp phân lân nung chảy chăm sóc vườn sầu riêng tại NT Cư Bao", "src": ""},
+{"cat": "tender", "date": "30/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1764-drg-qd301026", "img": "", "title": "Quyết định phê duyệt kết quả lựa chọn nhà thầu cung cấp Acid acetic 99%", "src": ""},
+{"cat": "event", "date": "20/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1761-dakruco-chuc-mung-ngay-phu-nu-viet-nam-20-10", "img": "img/tin-1761.jpg", "title": "Dakruco chúc mừng Ngày Phụ nữ Việt Nam 20/10", "src": ""},
+{"cat": "event", "date": "05/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1762-doan-dai-bieu-cap-cao-tinh-champasak-lao-tham-va-lam-viec-tai-dakruco", "img": "img/tin-1762.jpg", "title": "Đoàn đại biểu cấp cao tỉnh Champasak (Lào) thăm và làm việc tại Dakruco", "src": ""},
+{"cat": "event", "date": "02/10/2026", "href": "https://www.dakruco.com/index.php/tintuc/sukien/item/1763-dakruco-no-luc-hoan-thanh-ke-hoach-9-thang-tang-toc-quy-iv-2026", "img": "img/tin-1763.jpg", "title": "Dakruco: nỗ lực hoàn thành kế hoạch 9 tháng, tăng tốc quý IV/2026", "src": ""},
+{"cat": "market", "date": "30/06/2026", "href": "https://www.dakruco.com/index.php/tintuc/thitruong/item/1666-https-vietnambiz-vn-gia-cao-su-hom-nay-306-nhat-ban-tang-nhe-nho-gia-dau-trong-khi-dong-yen-thap-nhat-gan-40-nam-20266307223532-htm", "img": "", "title": "Giá cao su hôm nay 30/6: Nhật Bản tăng nhẹ nhờ giá dầu, trong khi đồng yên thấp nhất gần 40 năm", "src": "Nguồn: Doanh Nghiệp & Kinh Doanh"},
+{"cat": "market", "date": "26/06/2026", "href": "https://www.dakruco.com/index.php/tintuc/thitruong/item/1718-https-thoibaotaichinhvietnam-vn-ngay-266-gia-cao-su-the-gioi-bien-dong-trai-chieu-199695-html", "img": "", "title": "Ngày 26/6: Giá cao su thế giới biến động trái chiều", "src": "Nguồn: Thời báo Tài chính Việt Nam"},
+{"cat": "party", "date": "19/08/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1192-drg-tn08", "img": "img/tin-1192.jpg", "title": "Đoàn cơ sở Công ty Cổ phần Cao su Đắk Lắk trao công trình “Ngôi nhà nhân ái 2024”", "src": ""},
+{"cat": "party", "date": "10/07/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1164-drg-tnt71", "img": "img/tin-1164.jpg", "title": "Đảng ủy Công ty tham dự Hội nghị toàn quốc quán triệt Quy định số 144 và Chỉ thị 35 của Bộ Chính trị", "src": ""},
+{"cat": "party", "date": "08/07/2024", "href": "https://www.dakruco.com/index.php/tintuc/doanthe/item/1161-drg-tnt7", "img": "img/tin-1161.jpg", "title": "Chiến dịch “Kì nghỉ hồng” – hoạt động thiện nguyện quốc tế tại Dakmoruco, tỉnh Mondulkiri, Campuchia", "src": ""},
+{"cat": "video", "date": "21/06/2023", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/980-dakruco-drg-20230621", "img": "", "title": "Họp Đại hội cổ đông Công ty Cổ phần Cao su Đắk Lắk", "src": "Nguồn: DRT.VN"},
+{"cat": "video", "date": "21/06/2022", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/850-dakruco-drg-20220620", "img": "", "title": "Phát triển cao su đạt chứng chỉ rừng bền vững có thể giúp giá cao su xuất khẩu tăng từ 10–15 lần", "src": "Nguồn: vtv.vn"},
+{"cat": "video", "date": "23/05/2022", "href": "https://www.dakruco.com/index.php/tintuc/drgvideo/item/845-dakruco-drg-20220523", "img": "", "title": "Công ty Cổ phần Cao su Đắk Lắk gặp mặt công nhân viên chức, người lao động nhân Tháng Công nhân năm 2022", "src": "Nguồn: DRT Đắk Lắk"}
 ];
-const cats = [['Tất cả', null], ['Sự kiện', 'Sự kiện'], ['Mời thầu & chào giá', 'Mời thầu'], ['Thị trường', 'Thị trường'], ['Đảng & đoàn thể', 'Đảng & đoàn thể'], ['Cộng đồng', 'Cộng đồng'], ['Video', 'Video']];
+const cats = [["Tất cả", null], ["Sự kiện", 'event'], ["Mời thầu & chào giá", 'tender'], ["Thị trường", 'market'], ["Đảng & đoàn thể", 'party'], ["Video", 'video']];
 const sel = (this.state && this.state.tab != null) ? this.state.tab : 0;
 const more = !!(this.state && this.state.more);
 const base = 'padding: 9px 16px; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; ';
@@ -111,7 +114,7 @@ const list = cats[sel][1] ? all.filter(n => n.cat === cats[sel][1]) : all;
 const shown = more ? list : list.slice(0, 9);
 return {
 tabs: cats.map(([label], i) => ({ label, pick: () => this.setState({ tab: i, more: false }), style: base + (i === sel ? 'background: #0A3D2A; color: #F7FAF8; border: 2px solid #0A3D2A;' : 'background: #F7FAF8; color: #13201A; border: 2px solid #DCE7E0;') })),
-items: shown.map(n => ({ ...n, tile: look[n.cat], badge: n.cat === 'Video' ? '▶' : '', foot: n.cat === 'Video' ? 'Xem video →' : 'Xem chi tiết →', src: n.src || '' })),
+items: shown.map(n => ({ ...n, noImg: !n.img, catLabel: catLabel[n.cat], tile: look[n.cat], badge: n.cat === 'video' ? '▶' : '', foot: n.cat === 'video' ? "Xem video ↗" : "Đọc bài gốc ↗" })),
 hasMore: list.length > shown.length,
 moreLabel: 'Xem thêm ' + (list.length - shown.length) + ' tin',
 showMore: () => this.setState({ more: true })
