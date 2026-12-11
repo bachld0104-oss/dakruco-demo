@@ -37,6 +37,7 @@ html,body{margin:0;background:#F7FAF8}
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
+const BUILD = '20261211-2';
 const PAGES = ['TrangChu','GioiThieu','SanPham','BenVung','CoDong','TinTuc','LienHe','ChiTietSanPham','ThanhVien','TimKiem'];
 const ALL = new Set(PAGES.concat(PAGES.map(p => p + 'EN')));
 const app = document.getElementById('app');
@@ -70,7 +71,7 @@ function parse(src) {
   return { tpl: t, helmet, defaults, Cls, title, lang };
 }
 async function load(name) {
-  if (!cache[name]) cache[name] = fetch('pages/' + name + '.html').then(r => { if (!r.ok) throw new Error(name); return r.text(); }).then(parse);
+  if (!cache[name]) cache[name] = fetch('pages/' + name + '.html?v=' + BUILD, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(name); return r.text(); }).then(parse);
   return cache[name];
 }
 function addHead(html) {
